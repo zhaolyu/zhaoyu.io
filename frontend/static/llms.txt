@@ -31,10 +31,9 @@
 2. **The CNBC.com rebuild**: co-leads the rebuild and leads its video and AI
    product areas from product framing through delivery. Rebuilt the web
    roadmap around the decision each milestone requires, so teams advance on
-   demonstrated builds and traced evidence instead of status reports. Owns the
-   contract boundary between design and the data graph, defining how upstream
-   services shape GraphQL responses so web, apps, and OTT share one
-   implementation of the rules instead of three. The GraphQL data layer is a
+   demonstrated builds and traced evidence instead of status reports. Defines
+   how upstream services shape the data graph's GraphQL responses, so web,
+   apps, and OTT share one implementation of the rules instead of three. The GraphQL data layer is a
    federated graph he builds against. The property serves ~47M monthly
    digital unique visitors (ComScore, Versant Investor Day, Dec 2025).
 3. **Shared auth platform**: chose one shared auth library for sign-in,
@@ -57,15 +56,14 @@
    product framing through delivery: live TV, full episodes, vertical video,
    and live events, across two players. These sit inside the ~394M monthly
    digital minutes Versant reported at its December 2025 Investor Day.
-6. **AI product architecture**: moved the response generator behind the
-   AI-powered investing tools in CNBC's next-generation platform (as
-   described by Versant on its Q2-2026 earnings call) to structured output, so
-   citations and charts render as typed components the frontend can rely on.
-   Before that, took CNBC's first user-facing AI product from zero to one as
-   its only frontend engineer and the product/tech bridge across design,
-   product, backend, and editorial, and designed the contract that turns model
-   output into interactive charts and UI. Its patterns now set the frontend
-   architecture for those tools.
+6. **AI product architecture**: put the AI-powered investing tools in CNBC's
+   next-generation platform (as described by Versant on its Q2-2026 earnings
+   call) on a structured-output contract, so what the model returns renders
+   as typed components the frontend can rely on. Before that, built the
+   frontend of CNBC's first AI product from zero to one as the product/tech
+   bridge across design, product, backend, and editorial, and designed the
+   contract that turns model output into interactive UI. Its patterns now set
+   the frontend architecture for those tools.
 7. **Kalshi partnership**: chose to deliver CNBC's exclusive Kalshi
    partnership as an embed in a reusable CMS page template, so editors build
    prediction-market pages without new engineering. The work ran across brand
@@ -75,9 +73,8 @@
    content, so paywalled articles serve from cache without leaking. Public
    Chrome UX Report field data puts CNBC.com at a p75 LCP of 1.7s (all
    devices, July 2026). He also drove the cross-team separation of CNBC's
-   digital infrastructure from its parent company: video streaming,
-   analytics, and privacy services migrated, the work that let the corporate
-   spinoff stand alone.
+   digital infrastructure from its former parent company: video streaming,
+   analytics, and privacy services moved off the parent's infrastructure.
 9. **Independent work**: OB1, the retrieval layer over a personal exocortex
    of atomic, cross-linked claims. The vault stays the source of truth; OB1
    projects it into Supabase and serves it over MCP, so any client (Claude,

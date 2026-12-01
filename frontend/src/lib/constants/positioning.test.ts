@@ -149,7 +149,10 @@ describe('one story on every surface', () => {
 
   it('describes the AI work only at the publicly disclosed level', () => {
     // Versant has said "AI-powered investing tools" in the next-generation
-    // platform; nothing beyond that ships until CNBC announces (D7a).
+    // platform; nothing beyond that ships until CNBC announces (D7a). Owner
+    // decision 2026-12-01 (résumé v8.4, recorded in the writer skill's
+    // surfaces.md): he may be said to lead the video and AI product areas from
+    // product framing through delivery; stage, timing and cohort stay off.
     const ai = builderProjects.find((p) => p.title.startsWith('AI-Powered Investing Tools'));
     expect(ai?.description).toMatch(/AI-powered investing tools/);
     expect(ai?.description).toMatch(/next-generation platform/);
@@ -273,15 +276,15 @@ const RETIRED_CLAIMS: Array<{ pattern: RegExp; why: string }> = [
     // A dated past role is fine: the timeline entry (its year sits beside it)
     // or "Principal Engineer (July 2025 to April 2026)". Undated, it reads as
     // the current title.
-    pattern: /Principal Engineer(?!\s+\(July 2025 to\s+April 2026\))(?!',\s*company)/g,
+    pattern: /Principal (?:Software )?Engineer(?!\s+\(July 2025 to\s+April 2026\))(?!',\s*company)/g,
     why: 'Principal Engineer appears only as a dated past role',
   },
   {
     // The negated form is the *correct* copy ("does not own gateway config"),
     // so only an affirmative ownership claim may trip this.
     pattern:
-      /(?<!not )\bowns?\s+(?:the\s+)?(?:gateway|Router policy|supergraph composition|GraphQL)/gi,
-    why: 'he works across the federated graph; he does not own gateway config or Router policy',
+      /(?<!not )\bowns?\s+(?:the\s+)?(?:gateway|Router policy|supergraph composition|GraphQL|contract boundary)/gi,
+    why: 'he works across the federated graph and defines how upstream services shape its responses; he does not own gateway config, Router policy or the contract boundary',
   },
 ];
 

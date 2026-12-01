@@ -20,6 +20,7 @@ Add a new figure to `SOURCES` (with its public citation) before using it in pros
 | Program scope                          | Co-leads the ~20-engineer CNBC.com rebuild across 3 teams | LinkedIn / role of record          |
 | Production years                       | 10+ (intern Mar 2016 → Senior Manager Apr 2026) | Career timeline                              |
 | Next-gen platform + AI investing tools | Public cover: Versant Q2-2026 earnings call    | Lazarus quote, 6 Aug 2026                     |
+| NBCNews.com audience (former employer) | 87M avg. monthly unique visitors, 2024 YTD (Comscore Media Metrix, Jan to Nov) | NBC News press release, 19 Dec 2024 (`SOURCES.nbcNews2024`); context for the 2021 timeline entry |
 
 **The rule is an allowlist, not a list of forbidden strings.** A number about
 the employer ships only if it is in the table above, with a basis and a public
@@ -67,6 +68,22 @@ ships with, and do not name the vendors.
 The AI work is described only as "leading the frontend architecture for the
 AI-powered investing tools in CNBC's next-generation platform" until CNBC
 announces the product.
+
+**Owner decision, 2026-12-01 (master résumé v8.4; the owner approved both
+widenings in the session that shipped them).**
+
+1. **Product areas.** The site may say he leads the rebuild's video and AI
+   product areas "from product framing through delivery", in the résumé's
+   wording. The AI product's release stage, timing and cohort are still never
+   stated.
+2. **Shared auth platform.** The site may state the shared auth library's
+   scope (sign-in, session, checkout, entitlements), its four web codebases
+   (the legacy site and three rebuild apps, a codebase count as the résumé
+   states it), and its release arc: two releases failed on a checkout edge
+   case and config drift, a full user- and subscription-flow test plan on
+   production config was required, and the third shipped clean. This applies
+   to the shared library only. The rebuild's own stage and timing are still
+   never stated.
 
 ## One story on every surface
 

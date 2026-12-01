@@ -793,14 +793,14 @@ export const careerHistory: CareerHistory = {
       year: 2021,
       role: 'Senior Manager, Engineering',
       company: 'NBCUniversal',
-      note: "First management tour. Rebuilt nbcnews.com's editorial curation, 87M avg. monthly visitors (2024 YTD, Comscore).",
+      note: "First management tour. Rebuilt nbcnews.com's editorial curation, 87M avg. monthly unique visitors (2024 YTD, Comscore).",
       source: SOURCES.nbcNews2024,
     },
     {
       year: 2025,
       role: 'Principal Software Engineer',
       company: 'Versant (CNBC)',
-      note: "Took CNBC's first user-facing AI product from zero to one and moved video, analytics, and privacy systems off the former parent company's infrastructure.",
+      note: "Took CNBC's first AI product from zero to one and moved video, analytics, and privacy systems off the former parent company's infrastructure.",
     },
     {
       year: 2026,
@@ -846,7 +846,7 @@ export const builderProjects: BuilderProject[] = [
     title: 'CNBC.com Next-Gen Rebuild',
     category: 'professional',
     description:
-      'Rebuilt the web roadmap around the decision each milestone requires, so the three teams of the ~20-engineer CNBC.com rebuild (web, video, and market data) advance on demonstrated builds and traced evidence instead of status reports. I co-lead the rebuild and lead its video and AI product areas from product framing through delivery. Upstream, I own the contract boundary between design and the data graph, so web, apps, and OTT share one implementation of the rules instead of three.',
+      "Rebuilt the web roadmap around the decision each milestone requires, so the three teams of the ~20-engineer CNBC.com rebuild (web, video, and market data) advance on demonstrated builds and traced evidence instead of status reports. I co-lead the rebuild and lead its video and AI product areas from product framing through delivery. Upstream, I define how upstream services shape the data graph's responses, so web, apps, and OTT share one implementation of the rules instead of three.",
     stack: ['Isomorphic React', 'Edge Caching', 'GraphQL', 'Micro-Frontends'],
     status: 'active',
     metrics: [
@@ -895,7 +895,7 @@ export const builderProjects: BuilderProject[] = [
     title: 'AI-Powered Investing Tools (Frontend Architecture)',
     category: 'professional',
     description:
-      "Moved the response generator behind the AI-powered investing tools in CNBC's next-generation platform to structured output, so citations and charts render as typed components the frontend can rely on. The frontend architecture for those tools follows patterns from CNBC's first user-facing AI product, which I took from zero to one as its only frontend engineer and the product/tech bridge across design, product, backend, and editorial. There I designed the contract that turns model output into interactive charts and UI.",
+      "Put the AI-powered investing tools in CNBC's next-generation platform on a structured-output contract, so what the model returns renders as typed components the frontend can rely on. Their frontend architecture follows patterns from CNBC's first AI product, which I took from zero to one as its only frontend engineer and the product/tech bridge across design, product, backend, and editorial. There I designed the contract that turns model output into interactive UI.",
     stack: ['Structured Output', 'React', 'TypeScript', 'HCI'],
     status: 'active',
     metrics: [
@@ -964,9 +964,9 @@ export interface NarrativeBio {
 export const narrativeBio: NarrativeBio = {
   title: roleTitle,
   paragraphs: [
-    `${scopeLine} The three teams are web, video, and market data. I make the calls a multi-team program turns on, and grow the leads to carry them. ${tenureLine}`,
+    `${scopeLine} The three teams are web, video, and market data. I make the calls a multi-team program turns on, such as one shared login and entitlement model instead of two and milestones gated on evidence rather than status, and grow the leads to carry them. ${tenureLine}`,
     'I set the standard for how 20+ engineers use AI coding tools in production, and created the AI Integration Lead role. AI-assisted code clears the same bar as hand-written code: the same automated quality gates, and the same path from design review to QE.',
-    "I built the frontend of CNBC's first user-facing AI product from zero to one, working with design, product, backend, and editorial. Its patterns now set the frontend architecture for the AI-powered investing tools in CNBC's next-generation platform, one of the two product areas I lead in the rebuild from product framing through delivery. The other is CNBC.com's video experiences: live TV, full episodes, vertical video, and live events, across two players.",
+    "I built the frontend of CNBC's first AI product from zero to one, working with design, product, backend, and editorial. Its patterns now set the frontend architecture for the AI-powered investing tools in CNBC's next-generation platform, one of the two product areas I lead in the rebuild from product framing through delivery. The other is CNBC.com's video experiences: live TV, full episodes, vertical video, and live events, across two players.",
     'I grow engineers by widening their scope, and much of the coaching is not technical. An engineer can be right and still lose the room, so we work on how a decision gets presented to design and product, until their influence catches up with their judgment.',
   ],
 };
