@@ -33,13 +33,14 @@
    roadmap around the decision each milestone requires, so teams advance on
    demonstrated builds and traced evidence instead of status reports. Defines
    how upstream services shape the data graph's GraphQL responses, so web,
-   apps, and OTT share one implementation of the rules instead of three. The GraphQL data layer is a
-   federated graph he builds against. The property serves ~47M monthly
-   digital unique visitors (ComScore, Versant Investor Day, Dec 2025).
+   apps, and OTT share one implementation of the rules instead of three.
+   The GraphQL data layer is a federated graph he builds against. The
+   property serves ~47M monthly digital unique visitors (ComScore, Versant
+   Investor Day, Dec 2025).
 3. **Shared auth platform**: chose one shared auth library for sign-in,
    session, checkout, and entitlements over rebuilding them. Built it and
    integrated it into four web codebases (the legacy site and three rebuild
-   apps), now on one login and entitlement model. After two releases failed
+   apps), on one login and entitlement model. After two releases failed
    on a checkout edge case and config drift, he required a full user- and
    subscription-flow test plan on production config; the third release
    shipped clean.
@@ -70,9 +71,9 @@
    partnerships, editorial, and legal.
 8. **Edge and access architecture, and the spinoff separation**: co-designed
    the next-generation caching and access flow for CNBC.com's subscriber
-   content, so paywalled articles serve from cache without leaking. Public
-   Chrome UX Report field data puts CNBC.com at a p75 LCP of 1.7s (all
-   devices, July 2026). He also drove the cross-team separation of CNBC's
+   content, so paywalled articles serve from cache without leaking. For
+   context, public Chrome UX Report field data puts CNBC.com at a p75 LCP of
+   1.7s (all devices, July 2026). He also drove the cross-team separation of CNBC's
    digital infrastructure from its former parent company: video streaming,
    analytics, and privacy services moved off the parent's infrastructure.
 9. **Independent work**: OB1, the retrieval layer over a personal exocortex
