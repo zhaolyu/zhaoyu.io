@@ -846,8 +846,8 @@ export const builderProjects: BuilderProject[] = [
     title: 'CNBC.com Next-Gen Rebuild',
     category: 'professional',
     description:
-      "Rebuilt the web roadmap around the decision each milestone requires, so the three teams of the ~20-engineer CNBC.com rebuild (web, video, and market data) advance on demonstrated builds and traced evidence instead of status reports. I co-lead the rebuild and lead its video and AI product areas from product framing through delivery. I also define how upstream services shape the data graph's responses, so web, apps, and OTT share one implementation of the rules instead of three.",
-    stack: ['Isomorphic React', 'Edge Caching', 'GraphQL', 'Micro-Frontends'],
+      "Rebuilt the web roadmap around the decision each milestone requires, so teams advance on demonstrated builds and traced evidence instead of status reports. I co-lead the ~20-engineer CNBC.com rebuild across three teams (web, video, and market data) and lead its video and AI product areas from product framing through delivery. I also define how upstream services shape the data graph's responses, so web, apps, and OTT share one implementation of the rules instead of three.",
+    stack: ['React', 'Edge Caching', 'GraphQL', 'Micro-Frontends'],
     status: 'active',
     metrics: [
       { label: 'Teams', value: 'Web · Video · Market Data' },
@@ -882,7 +882,7 @@ export const builderProjects: BuilderProject[] = [
     title: 'Video & Live Streaming Rebuild',
     category: 'professional',
     description:
-      "I lead CNBC.com's video experiences in the rebuild from product framing through delivery: live TV, full episodes, vertical video, and live events, across two players. They sit inside the ~394M monthly digital minutes Versant reported at its December 2025 Investor Day.",
+      "I lead CNBC.com's video experiences in the rebuild from product framing through delivery: live TV, full episodes, vertical video, and live events, across two players. For scale, CNBC's U.S. digital audience averaged ~394M monthly digital minutes from Sept 2024 to Aug 2025 (ComScore), as Versant reported at its December 2025 Investor Day.",
     stack: ['Live Streaming', 'Real-Time Video', 'Player Architecture', 'GraphQL'],
     status: 'active',
     source: SOURCES.versantInvestorDay2025,
@@ -925,7 +925,7 @@ export const builderProjects: BuilderProject[] = [
     category: 'professional',
     description:
       "Co-designed the next-generation caching and access flow for CNBC.com's subscriber content, so paywalled articles serve from cache without leaking. For context, public Chrome UX Report field data puts CNBC.com at a 1.7s p75 LCP across all devices (July 2026).",
-    stack: ['Edge Caching', 'Access Control', 'Isomorphic React', 'Performance'],
+    stack: ['Edge Caching', 'Access Control', 'Performance'],
     status: 'active',
     metrics: [
       { label: 'P75 LCP (CRUX)', value: '1.7s', source: SOURCES.cruxCnbc },
@@ -966,7 +966,7 @@ export const narrativeBio: NarrativeBio = {
   paragraphs: [
     `${scopeLine} The three teams are web, video, and market data. I make the calls a multi-team program turns on, such as one shared login and entitlement model instead of two, or milestones gated on evidence rather than status, and I grow the leads to carry them. ${tenureLine}`,
     'I set the standard for how 20+ engineers use AI coding tools in production, and created the AI Integration Lead role. AI-assisted code clears the same bar as hand-written code: the same automated quality gates, and the same path from design review to QE.',
-    "I built the frontend of CNBC's first AI product from zero to one, working with design, product, backend, and editorial. Its patterns now set the frontend architecture for the AI-powered investing tools in CNBC's next-generation platform, one of the two product areas I lead in the rebuild from product framing through delivery. The other is CNBC.com's video experiences: live TV, full episodes, vertical video, and live events, across two players.",
+    "I built the frontend of CNBC's first AI product from zero to one, working with design, product, backend, and editorial. Its patterns now set the frontend architecture for the AI-powered investing tools in CNBC's next-generation platform. Those tools are one of the two product areas I lead in the rebuild from product framing through delivery. The other is CNBC.com's video experiences: live TV, full episodes, vertical video, and live events, across two players.",
     'I grow engineers by widening their scope, and much of the coaching is not technical. An engineer can be right and still lose the room, so we work on how a decision gets presented to design and product, until their influence catches up with their judgment.',
   ],
 };
@@ -1000,7 +1000,7 @@ export const personaData: PersonaItem[] = [
   {
     title: 'The Bridge',
     body: [
-      'Engineering belongs in the room where the product is framed, not downstream of a finished spec. A constraint raised during framing costs a conversation; the same constraint raised after the roadmap is set costs a release.',
+      'I bring engineering into product framing, before a spec exists, so technical constraints shape the plan instead of surfacing after it is committed.',
       'That means gating milestones on evidence rather than status, and naming a technical cost early, while the roadmap can still absorb it. Engineering earns its seat by speaking the business’s language.',
     ],
   },

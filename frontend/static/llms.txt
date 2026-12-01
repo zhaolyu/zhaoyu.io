@@ -55,8 +55,9 @@
    control planes), not summoned from the model.
 5. **Web video**: leads CNBC.com's video experiences in the rebuild from
    product framing through delivery: live TV, full episodes, vertical video,
-   and live events, across two players. These sit inside the ~394M monthly
-   digital minutes Versant reported at its December 2025 Investor Day.
+   and live events, across two players. For scale, CNBC's U.S. digital
+   audience averaged ~394M monthly digital minutes from Sept 2024 to Aug 2025
+   (ComScore), as Versant reported at its December 2025 Investor Day.
 6. **AI product architecture**: put the AI-powered investing tools in CNBC's
    next-generation platform (as described by Versant on its Q2-2026 earnings
    call) on a structured-output contract, so what the model returns renders
