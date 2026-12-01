@@ -800,7 +800,7 @@ export const careerHistory: CareerHistory = {
       year: 2025,
       role: 'Principal Software Engineer',
       company: 'Versant (CNBC)',
-      note: "Took CNBC's first AI product from zero to one and moved video, analytics, and privacy systems off the former parent company's infrastructure.",
+      note: "Built the frontend of CNBC's first AI product from zero to one, and coordinated three teams moving video, analytics, and privacy systems off the former parent company's infrastructure.",
     },
     {
       year: 2026,
@@ -882,7 +882,7 @@ export const builderProjects: BuilderProject[] = [
     title: 'Video & Live Streaming Rebuild',
     category: 'professional',
     description:
-      "I lead CNBC.com's video experiences in the rebuild from product framing through delivery: live TV, full episodes, vertical video, and live events, across two players. For scale, CNBC's U.S. digital audience averaged ~394M monthly digital minutes from Sept 2024 to Aug 2025 (ComScore), as Versant reported at its December 2025 Investor Day.",
+      "I lead CNBC.com's video experiences in the rebuild from product framing through delivery: live TV, full episodes, vertical video, and live events, across two players. For scale, all of CNBC's U.S. digital properties, not video alone, drew an average of ~394M monthly digital minutes from Sept 2024 to Aug 2025 (ComScore), as Versant reported at its December 2025 Investor Day.",
     stack: ['Live Streaming', 'Real-Time Video', 'Player Architecture', 'GraphQL'],
     status: 'active',
     source: SOURCES.versantInvestorDay2025,
