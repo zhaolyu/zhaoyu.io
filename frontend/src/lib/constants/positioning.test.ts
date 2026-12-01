@@ -11,6 +11,9 @@ import {
   socialDescriptions,
   narrativeBio,
   builderProjects,
+  careerHistory,
+  personaData,
+  subtitleLine,
 } from './content';
 import { personJsonLd } from './structured-data';
 import { FEATURE_FLAGS } from './config';
@@ -28,16 +31,23 @@ const llms = readFileSync(
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 
 const TITLE = 'Senior Manager, Engineering';
+const JOB_TITLE = 'Senior Manager, Engineering (Core Web)';
 const EMPLOYER = 'Versant';
-const SCOPE = /CNBC Core/;
+const SCOPE = /Core Web/;
 
 /**
  * The canon, owner decision 2026-11-09: one title, one scope line and one
  * tenure line, word for word on every surface that states the role. Spelled
  * out here as literals, not imported, so an edit to the constants in
  * content.ts has to be made twice to get through.
+ *
+ * Owner decision 2026-12-01: the title follows the master résumé (v8.4,
+ * Nov 29 2026), "Senior Manager, Engineering (Core Web)" at "Versant (CNBC)",
+ * replacing the earlier group-name spelling everywhere. llms.txt leads with the
+ * résumé subtitle.
  */
-const CANON_TITLE = 'Senior Manager, Engineering · Versant · CNBC Core';
+const CANON_TITLE = 'Senior Manager, Engineering (Core Web) · Versant (CNBC)';
+const CANON_SUBTITLE = 'Engineering Leader · Platform, AI Products & Multi-Team Delivery';
 const CANON_SCOPE =
   '8 engineers and 2 QE direct, co-leading the ~20-engineer CNBC.com rebuild across 3 teams.';
 const CANON_TENURE = "Ten years on CNBC's platforms since March 2016, intern to Senior Manager.";
@@ -132,7 +142,7 @@ describe('one story on every surface', () => {
     expect(llms).toMatch(EMPLOYER);
     expect(llms).toMatch(SCOPE);
     const person = personJsonLd();
-    expect(person.jobTitle).toBe(TITLE);
+    expect(person.jobTitle).toBe(JOB_TITLE);
     expect(person.description).toMatch(SCOPE);
     expect(person.sameAs).toContain('https://linkedin.com/in/zhaolyu');
   });
@@ -149,6 +159,67 @@ describe('one story on every surface', () => {
   it('leads Selected Work with the platform rebuild', () => {
     expect(builderProjects[0].title).toBe('CNBC.com Next-Gen Rebuild');
   });
+
+  it('leads llms.txt with the résumé subtitle, then the title', () => {
+    expect(subtitleLine).toBe(CANON_SUBTITLE);
+    const quoted = llms
+      .split('\n')
+      .filter((line) => line.startsWith('> '))
+      .map((line) => line.slice(2));
+    expect(quoted[0]).toBe(`${CANON_SUBTITLE}.`);
+    expect(quoted[1]).toBe(`${CANON_TITLE}.`);
+  });
+
+  it('says co-designed for the caching and access flow, never a move to edge rendering', () => {
+    // Owner decision 2026-12-01 (résumé v8.4): the next-generation caching and
+    // access flow was co-designed; the site does not claim the edge migration.
+    const edge = builderProjects.find((p) => p.title === 'Edge & Access Architecture');
+    expect(edge?.description.startsWith('Co-designed')).toBe(true);
+    expect(llms.replace(/\s+/g, ' ')).toMatch(
+      /co-designed the next-generation caching and access flow/i,
+    );
+    for (const text of [contentSource, llms]) {
+      expect(text).not.toMatch(/\bmov(?:e|ed|es|ing)\b[^.]*\bto edge rendering/i);
+    }
+  });
+
+  it('keeps retired work off the Selected Work grid', () => {
+    expect(builderProjects.filter((p) => p.status === 'retired')).toEqual([]);
+  });
+});
+
+/**
+ * Résumé-only material. The master résumé carries delivery-process figures,
+ * release stages and timing that are for a hiring manager, not for this site
+ * (owner rule, 2026-12-01). These surfaces state none of them; the notes are
+ * out of scope here because they discuss merges and launches of the author's
+ * own agent fleet, not employer work. Words, not values: a list of the
+ * withheld figures would itself be a disclosure.
+ */
+describe('résumé-only material stays off the profile surfaces', () => {
+  const llmsProfile = llms.replace(/## Selected notes[\s\S]*?(?=\n## )/, '');
+  const surfaces: Array<[string, string]> = [
+    ['hero', JSON.stringify(heroContent)],
+    ['About', narrativeBio.paragraphs.join(' ')],
+    ['timeline', JSON.stringify(careerHistory)],
+    ['Selected Work', JSON.stringify(builderProjects)],
+    ['principles', JSON.stringify(personaData)],
+    ['meta', JSON.stringify(socialDescriptions)],
+    ['llms.txt (outside the note list)', llmsProfile],
+  ];
+  const withheld: Array<[RegExp, string]> = [
+    [/\bPRs?\b|\bmerg(?:e|ed|es|ing)\b/i, 'merge and pull-request figures'],
+    [/\bbeta\b/i, 'release stage'],
+    [/\blaunch/i, 'launch timing'],
+    [/first new product/i, 'internal product framing'],
+  ];
+  for (const [name, text] of surfaces) {
+    for (const [pattern, what] of withheld) {
+      it(`${name} states no ${what}`, () => {
+        expect(text.match(pattern)?.[0]).toBeUndefined();
+      });
+    }
+  }
 });
 
 /**

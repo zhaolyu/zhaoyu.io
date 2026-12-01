@@ -2,7 +2,7 @@
 
 **Engineering Portfolio & R&D Playground.**
 
-This repository hosts the personal site of Zhao Yu, Senior Manager, Engineering at Versant (CNBC Core). The site leads with the writing:
+This repository hosts the personal site of Zhao Yu, Senior Manager, Engineering (Core Web) at Versant (CNBC). The site leads with the writing:
 
 - **Notes:** engineering notes on agents, verification and reliability, each naming the incident or source it came from, and the mental models that held up across them.
 - **Selected work:** decision records for the systems behind the notes, with every employer figure tied to a public source.

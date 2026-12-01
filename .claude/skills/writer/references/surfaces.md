@@ -16,7 +16,7 @@ Add a new figure to `SOURCES` (with its public citation) before using it in pros
 | CNBC digital audience                  | ~47M monthly unique visitors (ComScore)        | Versant Investor Day deck, Dec 2025, slide 66 |
 | CNBC digital engagement                | ~394M monthly digital minutes (ComScore)       | Versant Investor Day deck, Dec 2025, slide 66 (source note slide 176); `supportingFigures` in `content.ts` |
 | CNBC.com field performance             | 1.7s p75 LCP, all devices, Jul 2026            | Chrome UX Report (public field data)          |
-| Direct team                            | 8 engineers + 2 QE, CNBC Core (Versant)        | LinkedIn / role of record                     |
+| Direct team                            | 8 engineers + 2 QE, Core Web, Versant (CNBC)   | LinkedIn / role of record                     |
 | Program scope                          | Co-leads the ~20-engineer CNBC.com rebuild across 3 teams | LinkedIn / role of record          |
 | Production years                       | 10+ (intern Mar 2016 → Senior Manager Apr 2026) | Career timeline                              |
 | Next-gen platform + AI investing tools | Public cover: Versant Q2-2026 earnings call    | Lazarus quote, 6 Aug 2026                     |
@@ -101,14 +101,16 @@ set by owner decision on 2026-11-09 and replaced the craft-first hero of 2026-09
 visual rules for the hero live in `.interface-design/brief.md` and
 `.interface-design/system.md`.
 
-**Projects** (`projectsData.projects`) — `description` is one paragraph, 55–80 words,
-structured as: what was architected → the technical move → the measured result. Two `metrics`
-each, label in caps. 4 tags. Lead with the architecture decision, not the company.
-
-**Selected Work cards** (`builderProjects`, rendered in the same `#work` section):
-`title`, `category`, `description`, `stack`, `status`, optional `metrics` and `link`.
-`positioning.test.ts` requires the platform rebuild card first and pins the AI card to the
-publicly disclosed phrasing quoted above.
+**Selected Work cards** (`builderProjects`, the `#work` section): `title`, `category`,
+`description`, `stack`, `status`, optional `metrics`, `source` and `link`. Each card opens
+on the decision, then the mechanism, then the outcome, and every line traces to the master
+résumé (owner decision 2026-12-01, résumé v8.4). The CNBC cards (`professional`) render in
+array order, then everything else under "Independent work". The one card with a `diagram`
+renders full width with its architecture diagram in its place in the order
+(`groupSelectedWork` in `$lib/utils/selected-work.ts`); a metric stating a number carries
+its own `source` there. `positioning.test.ts` requires the platform rebuild card first,
+the edge card to open on "Co-designed", and pins the AI card to the publicly disclosed
+phrasing quoted above.
 
 **Narrative bio** (`narrativeBio`, the About section) — `title` is `roleTitle`. The
 paragraphs run in the order a reader checks them: what he leads (opening on `scopeLine`
