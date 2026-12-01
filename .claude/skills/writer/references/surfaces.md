@@ -65,9 +65,11 @@ cross-functional scope including editorial, and the interface architecture. Do n
 instrumentation or the evaluation criteria to him: the instrumentation is the
 backend team's and the criteria came from editorial. Describe what the system
 ships with, and do not name the vendors.
-The AI work is described only as "leading the frontend architecture for the
-AI-powered investing tools in CNBC's next-generation platform" until CNBC
-announces the product.
+Until CNBC announces the product, the AI work is described as "leading the
+frontend architecture for the AI-powered investing tools in CNBC's
+next-generation platform", plus the product-area wording the owner decision
+below allows, and the interface architecture (a structured-output contract
+rendered as typed frontend components) at the interface level only.
 
 **Owner decision, 2026-12-01 (master résumé v8.4; the owner approved both
 widenings in the session that shipped them).**
