@@ -38,6 +38,10 @@ export const SOURCES = {
     label: 'CNBC and Kalshi multi-year exclusive partnership, announced 4 Dec 2025',
     href: 'https://www.cnbc.com/2025/12/04/cnbc-and-kalshi-strike-exclusive-partnership.html',
   },
+  nbcNews2024: {
+    label: 'NBC News press release, 19 Dec 2024 (Comscore Media Metrix)',
+    href: 'https://nbcuniversalnewsgroup.com/nbcnews/2024/12/19/nbc-news-to-finish-2024-as-the-1-news-organization-in-the-u-s-reaching-nearly-140-million-americans-each-month-across-television-digital-streaming/',
+  },
   linkedin: {
     label: 'LinkedIn · role and scope',
     href: 'https://linkedin.com/in/zhaolyu',
@@ -67,13 +71,20 @@ export interface HeroContent {
 }
 
 /** The OG card eyebrow: the role of record in the card's all-caps register. */
-export const roleLine = 'SENIOR MANAGER, ENGINEERING · VERSANT · CNBC CORE';
+export const roleLine = 'SENIOR MANAGER, ENGINEERING (CORE WEB) · VERSANT (CNBC)';
 
 /**
  * The role of record, spelled once for every human-facing surface: <title>,
- * og/twitter titles, meta, the hero identity line, About, Connect.
+ * og/twitter titles, meta, the hero identity line, About, Connect. Owner
+ * decision 2026-12-01: the title as the master résumé (v8.4) states it.
  */
-export const roleTitle = 'Senior Manager, Engineering · Versant · CNBC Core';
+export const roleTitle = 'Senior Manager, Engineering (Core Web) · Versant (CNBC)';
+
+/** The job title alone, for schema.org `jobTitle` (the employer is `worksFor`). */
+export const jobTitle = 'Senior Manager, Engineering (Core Web)';
+
+/** The résumé subtitle, which leads llms.txt. */
+export const subtitleLine = 'Engineering Leader · Platform, AI Products & Multi-Team Delivery';
 
 /**
  * The canon scope line. Stated verbatim in the hero, About, the meta
@@ -146,7 +157,7 @@ export const performanceMetrics: PerformanceMetric[] = [
   {
     label: 'Direct team',
     value: '8 + 2 QE',
-    sublabel: 'CNBC Core · Versant',
+    sublabel: 'Core Web · Versant (CNBC)',
     basis:
       'Direct reports as Senior Manager, Engineering; co-leads the ~20-engineer CNBC.com rebuild across 3 teams',
     source: SOURCES.linkedin,
@@ -176,43 +187,19 @@ export const supportingFigures: Array<Omit<PerformanceMetric, 'sublabel'>> = [
       'CNBC U.S. average monthly digital minutes, ComScore, Sept 2024 to Aug 2025, as reported at Versant Investor Day (slide 66; source note on slide 176)',
     source: SOURCES.versantInvestorDay2025,
   },
+  {
+    label: 'NBCNews.com monthly uniques',
+    value: '87M',
+    basis:
+      'NBCNews.com average monthly unique visitors in 2024 year to date (Jan to Nov), Comscore Media Metrix, as reported by NBC News on 19 Dec 2024; context for the editorial curation rebuild on the 2021 timeline entry',
+    source: SOURCES.nbcNews2024,
+  },
 ];
 
 /** Every employer figure a public source backs; the disclosure guard's allowlist. */
 export const sourcedFigureValues: string[] = [...performanceMetrics, ...supportingFigures].map(
   (f) => f.value,
 );
-
-export interface Project {
-  title: string;
-  description: string;
-  /** A metric that states a number carries its public source. */
-  metrics: Array<{ label: string; value: string; source?: Source }>;
-  tags: string[];
-  diagram?: string;
-  /** Only shown when the named flag is enabled in FEATURE_FLAGS. */
-  featureFlag?: FeatureFlag;
-}
-
-export interface ProjectsData {
-  projects: Project[];
-}
-
-export const projectsData: ProjectsData = {
-  projects: [
-    {
-      title: 'CNBC.com Next-Gen Migration',
-      description:
-        "I worked with the platform team on CNBC.com's move from a client-side monolith to edge rendering, and helped design the next version of its edge caching and content-access flow. Speed matters most on market-moving days, when a financial-news site is at its most valuable and most fragile. Public field data shows a sub-2-second p75 LCP for the site.",
-      tags: ['Isomorphic React', 'Edge Compute', 'High Scale', 'Performance'],
-      metrics: [
-        { label: 'P75 LCP (CRUX)', value: '1.7s', source: SOURCES.cruxCnbc },
-        { label: 'MONTHLY UNIQUES', value: '47M', source: SOURCES.versantInvestorDay2025 },
-      ],
-      diagram: 'migration-arch',
-    },
-  ],
-};
 
 /**
  * What a note's claim rests on. `href` is present when the receipt is public
@@ -788,34 +775,38 @@ export interface CareerPoint {
   company: string;
   /** One-line context for track changes, so the timeline reads as a choice, not a zigzag. */
   note?: string;
+  /** The public source for a figure the note states. */
+  source?: Source;
 }
 
 export interface CareerHistory {
   points: CareerPoint[];
 }
 
+/** Roles and dates as the master résumé (v8.4) states them. */
 export const careerHistory: CareerHistory = {
   points: [
     { year: 2016, role: 'Intern', company: 'CNBC' },
     { year: 2017, role: 'Software Engineer', company: 'CNBC' },
-    { year: 2019, role: 'Senior Engineer', company: 'CNBC' },
+    { year: 2019, role: 'Senior Software Engineer', company: 'CNBC' },
     {
       year: 2021,
       role: 'Senior Manager, Engineering',
       company: 'NBCUniversal',
-      note: 'First management tour.',
+      note: "First management tour. Rebuilt nbcnews.com's editorial curation, on a site averaging 87M monthly unique visitors (2024 YTD, Comscore).",
+      source: SOURCES.nbcNews2024,
     },
     {
       year: 2025,
-      role: 'Principal Engineer',
-      company: 'Versant / CNBC',
-      note: 'Deliberate return to the technical track through the spinoff, to keep architecture judgment current.',
+      role: 'Principal Software Engineer',
+      company: 'Versant (CNBC)',
+      note: "Built the frontend of CNBC's first AI product from zero to one, and coordinated three teams moving video, analytics, and privacy systems off the former parent company's infrastructure.",
     },
     {
       year: 2026,
-      role: 'Senior Manager, Engineering',
-      company: 'Versant / CNBC',
-      note: 'Co-leading the CNBC.com rebuild across 3 teams, still hands-on in core architecture.',
+      role: 'Senior Manager, Engineering (Core Web)',
+      company: 'Versant (CNBC)',
+      note: 'Co-leading the CNBC.com rebuild across 3 teams and leading its video and AI product areas.',
     },
   ],
 };
@@ -826,69 +817,121 @@ export interface BuilderProject {
   description: string;
   stack: string[];
   status: 'shipped' | 'in-progress' | 'exploring' | 'active' | 'completed' | 'retired';
-  metrics?: Array<{ label: string; value: string }>;
+  /** A metric that states a number carries its public source. */
+  metrics?: Array<{ label: string; value: string; source?: Source }>;
   /** The public source for a figure the description states. */
   source?: Source;
   /** Optional deep-link to a note that documents the work in more depth. */
   link?: { label: string; href: string };
+  /**
+   * Renders the card full width with its architecture diagram, in its place in
+   * the order (see groupSelectedWork). At most one card carries it.
+   */
+  diagram?: 'migration-arch';
   /** Only shown when the named flag is enabled in FEATURE_FLAGS. */
   featureFlag?: FeatureFlag;
 }
 
 /**
- * Selected-work cards. The platform card leads. The AI card describes the work
- * only at the level Versant has disclosed publicly ("AI-powered investing
- * tools" in the next-generation platform); the product specifics wait for the
- * announcement and live outside this repository until then.
+ * Selected-work cards, in the order of the master résumé (v8.4), each opening
+ * on the decision, then the mechanism, then the outcome. The CNBC cards
+ * (category 'professional') render first; everything else renders under
+ * "Independent work". The AI card describes the work only at the level Versant
+ * has disclosed publicly ("AI-powered investing tools" in the next-generation
+ * platform); the product specifics wait for the announcement and live outside
+ * this repository until then.
  */
 export const builderProjects: BuilderProject[] = [
   {
     title: 'CNBC.com Next-Gen Rebuild',
     category: 'professional',
     description:
-      'Co-leading the rebuild of CNBC.com with a peer engineering manager. I lead the frontend architecture for the AI experiences, my team builds the web video experiences, and I keep the whole web behind the page holding up: analytics (Amplitude), MPS ad serving, the federated GraphQL layer we build against, login and subscriptions, SEO, compliance, and editorial workflows. The leverage is upstream, in shaping API contracts so one query carries the rules and web, apps, and OTT inherit a single implementation.',
-    stack: [
-      'Isomorphic React',
-      'Edge Compute',
-      'GraphQL',
-      'Micro-Frontends',
-      'Amplitude',
-      'MPS Ads',
-    ],
+      "Rebuilt the web roadmap around the decision each milestone requires, so teams advance on demonstrated builds and traced evidence instead of status reports. I co-lead the ~20-engineer CNBC.com rebuild across three teams (web, video, and market data) and lead its video and AI product areas from product framing through delivery. I also define how upstream services shape the data graph's responses, so web, apps, and OTT share one implementation of the rules instead of three.",
+    stack: ['React', 'Edge Caching', 'GraphQL', 'Micro-Frontends'],
     status: 'active',
     metrics: [
-      { label: 'Experiences', value: 'AI · Video · Site' },
-      { label: 'Integrations', value: 'Analytics · Ads · Identity · Subs' },
+      { label: 'Teams', value: 'Web · Video · Market Data' },
+      { label: 'Product areas', value: 'Video · AI' },
+    ],
+  },
+  {
+    title: 'Shared Auth Platform',
+    category: 'professional',
+    description:
+      'Chose one shared auth library for sign-in, session, checkout, and entitlements over rebuilding them. I built it and integrated it into four web codebases, the legacy site and three rebuild apps, on one login and entitlement model. After two releases failed, on a checkout edge case and on config drift, I required a full user- and subscription-flow test plan on production config. The third release shipped clean.',
+    stack: ['TypeScript', 'Shared Library', 'Entitlements', 'Release Testing'],
+    status: 'shipped',
+    metrics: [
+      { label: 'Codebases', value: 'Legacy site + 3 rebuild apps' },
+      { label: 'Covers', value: 'Sign-in · Session · Checkout · Entitlements' },
+    ],
+  },
+  {
+    title: 'AI Engineering Standard',
+    category: 'professional',
+    description:
+      'Set the standard for how 20+ engineers use AI coding tools in production, so AI-assisted code clears the same bar as hand-written code. I created the AI Integration Lead role, made automated quality gates (static analysis, tests, security, and AI code review) the bar a change has to clear, and defined the path every change takes from design review to QE.',
+    stack: ['AI Coding Tools', 'CI Quality Gates', 'Code Review', 'QE'],
+    status: 'active',
+    metrics: [
+      { label: 'Gates', value: 'Static analysis · Tests · Security · AI review' },
+      { label: 'Path', value: 'Design review to QE' },
     ],
   },
   {
     title: 'Video & Live Streaming Rebuild',
     category: 'professional',
     description:
-      'Four playback surfaces (vertical video, live TV, full episodes, and standalone live events) rebuilt from the ground up across two player frameworks, inside the ~394M monthly digital minutes Versant reported at its December 2025 Investor Day. The hard part was never the player. It was upstream: settling the API contracts and architecture dependencies each surface had inherited separately, so four experiences resolve to one modular framework instead of forking into four.',
-    stack: ['Server-Sent Events', 'Live Streaming', 'Player Architecture', 'GraphQL'],
+      "I lead CNBC.com's video experiences in the rebuild from product framing through delivery: live TV, full episodes, vertical video, and live events, across two players. For scale, all of CNBC's U.S. digital properties, not video alone, drew an average of ~394M monthly digital minutes from Sept 2024 to Aug 2025 (ComScore), as Versant reported at its December 2025 Investor Day.",
+    stack: ['Live Streaming', 'Real-Time Video', 'Player Architecture', 'GraphQL'],
     status: 'active',
     source: SOURCES.versantInvestorDay2025,
     metrics: [
-      { label: 'Surfaces', value: 'Vertical · Live TV · Episodes · Events' },
-      { label: 'Sync', value: 'Server-Sent Events' },
+      { label: 'Surfaces', value: 'Live TV · Episodes · Vertical · Events' },
+      { label: 'Players', value: '2' },
     ],
   },
   {
     title: 'AI-Powered Investing Tools (Frontend Architecture)',
     category: 'professional',
     description:
-      "Took CNBC's first AI product from zero to one as its only frontend engineer and the product/tech bridge, built front-to-back with design, product, backend, and editorial, which at a news organization is the constituency that decides whether generative text ships at all. That work is now the frontend architecture for the AI-powered investing tools in CNBC's next-generation platform. In financial products, trust is the conversion metric. My work makes non-deterministic model output feel deterministic: frame-buffered streaming, graceful degradation, latency that never shakes a reader’s confidence in the number on screen.",
-    stack: ['Streaming UI', 'SSE', 'React', 'HCI'],
+      "Put the AI-powered investing tools in CNBC's next-generation platform on a structured-output contract, so what the model returns renders as typed components the frontend can rely on. Their frontend architecture follows patterns from CNBC's first AI product, which I took from zero to one as its only frontend engineer and the product/tech bridge across design, product, backend, and editorial. There I designed the contract that turns model output into interactive UI.",
+    stack: ['Structured Output', 'React', 'TypeScript', 'HCI'],
     status: 'active',
     metrics: [
-      { label: 'Token rendering', value: 'Frame-buffered' },
-      { label: 'Interface', value: 'Deterministic' },
+      { label: 'Output', value: 'Structured' },
+      { label: 'Renders as', value: 'Typed components' },
     ],
     link: {
       label: 'Read the architecture note',
       href: '/blog/decoupling-state-from-render-in-llm-streaming',
     },
+  },
+  {
+    title: 'Kalshi Partnership',
+    category: 'professional',
+    description:
+      "Chose to deliver CNBC's exclusive Kalshi partnership as an embed in a reusable CMS page template, so editors build prediction-market pages without new engineering. The work ran across brand partnerships, editorial, and legal.",
+    stack: ['CMS Templates', 'Embeds', 'Editorial Tooling'],
+    status: 'shipped',
+    source: SOURCES.cnbcKalshi2025,
+    metrics: [
+      { label: 'Delivery', value: 'Reusable CMS template' },
+      { label: 'Across', value: 'Brand · Editorial · Legal' },
+    ],
+  },
+  {
+    title: 'Edge & Access Architecture',
+    category: 'professional',
+    description:
+      "Co-designed the next-generation caching and access flow for CNBC.com's subscriber content, so paywalled articles serve from cache without leaking. For context, public Chrome UX Report field data puts CNBC.com at a 1.7s p75 LCP across all devices (July 2026).",
+    stack: ['Edge Caching', 'Access Control', 'Performance'],
+    status: 'active',
+    metrics: [
+      { label: 'P75 LCP (CRUX)', value: '1.7s', source: SOURCES.cruxCnbc },
+      { label: 'FLOW', value: 'Caching · Access' },
+    ],
+    diagram: 'migration-arch',
   },
   {
     title: 'Infrastructure & Privacy Separation',
@@ -911,18 +954,6 @@ export const builderProjects: BuilderProject[] = [
       { label: 'Agent Access', value: 'MCP' },
     ],
   },
-  {
-    title: 'Cost-Guard: FinOps Platform',
-    category: 'experiment',
-    description:
-      'Cost discipline as a shipped system, not a spreadsheet: local-first cloud cost monitoring (PGlite + ElectricSQL) with zero-latency reads, real-time sync, and what-if simulations for infrastructure spend, fed by a signed ingestion API on GCP Cloud Run. Built end to end with AI-assisted development, the same governed workflow I set for my org, proven on my own infrastructure, and retired in October 2026.',
-    stack: ['SvelteKit', 'PGlite', 'ElectricSQL', 'GCP Cloud Run', 'Pulumi'],
-    status: 'retired',
-    metrics: [
-      { label: 'Sync', value: 'Real-time' },
-      { label: 'Storage', value: 'Local-first' },
-    ],
-  },
 ];
 
 export interface NarrativeBio {
@@ -933,10 +964,9 @@ export interface NarrativeBio {
 export const narrativeBio: NarrativeBio = {
   title: roleTitle,
   paragraphs: [
-    `${scopeLine} The three teams are web, video, and market data. This year the work was making a three-team rebuild's delivery predictable: milestone gates a team can demonstrate, evidence over status, and explicit ownership from code to release. ${tenureLine}`,
-    'As AI Integration Lead I set the standard for how the engineers across the three teams use AI coding tools like Cursor in production code: shared standards and PR quality gates (SonarQube, lint, and Jest test automation), inside the security and compliance guardrails a financial-media business has to honor. The standard exists so the review bar holds as the tools get faster.',
-    "I built the frontend of CNBC's first AI product from zero to one, working with design, product, backend, and editorial, which at a news organization is the constituency that decides whether generative text ships at all. That work is now the frontend architecture for the AI-powered investing tools in CNBC's next-generation platform.",
-    "My own team builds CNBC.com's web video experiences: live TV, full episodes, vertical video, and standalone live events. I also built CNBC's reader experience for its Kalshi partnership: an editorial workflow on existing CMS tools, aligned across brand partnerships, editorial, and legal.",
+    `${scopeLine} The three teams are web, video, and market data. I make the calls a multi-team program turns on, such as one shared login and entitlement model instead of two, or milestones gated on evidence rather than status, and I grow the leads to carry them. ${tenureLine}`,
+    'I set the standard for how 20+ engineers use AI coding tools in production, and created the AI Integration Lead role. AI-assisted code clears the same bar as hand-written code: the same automated quality gates, and the same path from design review to QE.',
+    "I built the frontend of CNBC's first AI product from zero to one, working with design, product, backend, and editorial. Its patterns now set the frontend architecture for the AI-powered investing tools in CNBC's next-generation platform. Those tools are one of the two product areas I lead in the rebuild from product framing through delivery. The other is CNBC.com's video experiences: live TV, full episodes, vertical video, and live events, across two players.",
     'I grow engineers by widening their scope, and much of the coaching is not technical. An engineer can be right and still lose the room, so we work on how a decision gets presented to design and product, until their influence catches up with their judgment.',
   ],
 };
@@ -970,8 +1000,8 @@ export const personaData: PersonaItem[] = [
   {
     title: 'The Bridge',
     body: [
-      "I operate at the intersection of Product and Engineering. I don't build to spec; I partner with product leaders to define what is technically possible at scale.",
-      'I translate edge configuration into business value, connect latency improvements to revenue impact, and name a technical cost early, while the roadmap can still absorb it. Engineering earns its seat by speaking the business’s language.',
+      'I bring engineering into product framing, before a spec exists, so technical constraints shape the plan instead of surfacing after it is committed.',
+      'That means gating milestones on evidence rather than status, and naming a technical cost early, while the roadmap can still absorb it. Engineering earns its seat by speaking the business’s language.',
     ],
   },
 ];

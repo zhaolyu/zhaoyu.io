@@ -3,7 +3,7 @@
  * so the agent-facing layer cannot drift from the human-facing copy and the
  * required keys are asserted once (structured-data.test.ts).
  */
-import { socialDescriptions, type EngineeringNote } from '$lib/constants/content';
+import { jobTitle, socialDescriptions, type EngineeringNote } from '$lib/constants/content';
 import type { CaseStudy } from '$lib/constants/case-studies';
 
 export const SITE_URL = 'https://zhaoyu.io';
@@ -37,7 +37,7 @@ export function personJsonLd() {
   return {
     '@context': 'https://schema.org',
     ...PERSON,
-    jobTitle: 'Senior Manager, Engineering',
+    jobTitle,
     sameAs: [...SAME_AS],
     worksFor: { '@type': 'Organization', name: 'Versant' },
     // Role and the canon scope line, the hero's identity and sub-line, with

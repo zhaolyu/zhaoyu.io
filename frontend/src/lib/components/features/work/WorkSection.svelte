@@ -2,13 +2,13 @@
   import { onMount } from 'svelte';
   import ProjectCard from './ProjectCard.svelte';
   import BuilderCard from '$lib/components/features/builder/BuilderCard.svelte';
-  import { projectsData, builderProjects } from '$lib/constants/content';
+  import { builderProjects } from '$lib/constants/content';
   import { SectionHeader } from '$lib/components/ui';
   import { observeSection } from '$lib/utils/section-observer';
   import { visibleItems } from '$lib/utils/feature-flags';
+  import { groupSelectedWork } from '$lib/utils/selected-work';
 
-  const displayProjects = visibleItems(projectsData.projects);
-  const displayBuilderProjects = visibleItems(builderProjects);
+  const { before, featured, after, independent } = groupSelectedWork(visibleItems(builderProjects));
   let sectionVisible = $state(false);
   let workSection: HTMLElement;
 
@@ -28,18 +28,47 @@
     <span class="headline-accent">and the sandboxes where I test ideas.</span>
   </SectionHeader>
 
-  <!-- Always rendered so the project cards prerender; the reveal is animation-only. -->
-  <div class="projects-container reveal" class:revealed={sectionVisible}>
-    {#each displayProjects as project (project.title)}
-      <ProjectCard {...project} />
-    {/each}
+  <!-- Always rendered so the cards prerender; the reveal is animation-only.
+       The CNBC cards keep their listed order: the one card with a diagram
+       renders full width in its place, so the grid splits around it. -->
+  <div class="work-stack reveal" class:revealed={sectionVisible}>
+    {#if before.length}
+      <div class="systems-grid">
+        {#each before as project (project.title)}
+          <BuilderCard {project} />
+        {/each}
+      </div>
+    {/if}
+
+    {#if featured}
+      <ProjectCard
+        title={featured.title}
+        description={featured.description}
+        metrics={featured.metrics ?? []}
+        tags={featured.stack}
+        diagram={featured.diagram}
+      />
+    {/if}
+
+    {#if after.length}
+      <div class="systems-grid">
+        {#each after as project (project.title)}
+          <BuilderCard {project} />
+        {/each}
+      </div>
+    {/if}
   </div>
 
-  <div class="systems-grid reveal reveal-delayed" class:revealed={sectionVisible}>
-    {#each displayBuilderProjects as project (project.title)}
-      <BuilderCard {project} />
-    {/each}
-  </div>
+  {#if independent.length}
+    <div class="independent reveal reveal-delayed" class:revealed={sectionVisible}>
+      <h3 class="independent-title">Independent work</h3>
+      <div class="systems-grid">
+        {#each independent as project (project.title)}
+          <BuilderCard {project} />
+        {/each}
+      </div>
+    </div>
+  {/if}
 </section>
 
 <style>
@@ -61,11 +90,21 @@
     }
   }
 
-  .projects-container {
+  .work-stack {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2xl);
-    margin-bottom: var(--space-3xl);
+    gap: var(--space-lg);
+  }
+
+  .independent {
+    margin-top: var(--space-3xl);
+  }
+
+  .independent-title {
+    font-size: var(--type-lg);
+    font-weight: var(--weight-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-lg);
   }
 
   .systems-grid {

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { visibleItems } from './feature-flags';
-import { projectsData, builderProjects } from '$lib/constants/content';
+import { builderProjects } from '$lib/constants/content';
 
 const items = [
   { title: 'unflagged' },
@@ -31,15 +31,13 @@ describe('current site content', () => {
     // Anything gated by showCnbcAiWork stays out of this repository until it
     // is public (see FEATURE_FLAGS), so under default flags every card is
     // visible and none carries the flag.
-    expect(projectsData.projects.every((p) => !p.featureFlag)).toBe(true);
     expect(builderProjects.every((p) => !p.featureFlag)).toBe(true);
 
-    const projectTitles = visibleItems(projectsData.projects).map((p) => p.title);
     const builderTitles = visibleItems(builderProjects).map((p) => p.title);
-    expect(projectTitles).toContain('CNBC.com Next-Gen Migration');
     expect(builderTitles).toContain('CNBC.com Next-Gen Rebuild');
+    expect(builderTitles).toContain('Edge & Access Architecture');
     expect(builderTitles).toContain('AI-Powered Investing Tools (Frontend Architecture)');
     expect(builderTitles).toContain('Infrastructure & Privacy Separation');
-    expect(builderTitles).toContain('Cost-Guard: FinOps Platform');
+    expect(builderTitles).toContain('OB1: Exocortex Retrieval Layer');
   });
 });

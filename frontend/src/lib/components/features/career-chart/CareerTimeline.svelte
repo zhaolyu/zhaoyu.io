@@ -20,6 +20,11 @@
       {#if point.note}
         <p class="career-point-note">{point.note}</p>
       {/if}
+      {#if point.source}
+        <a class="career-point-source" href={point.source.href} target="_blank" rel="noopener">
+          Source: {point.source.label}
+        </a>
+      {/if}
     </li>
   {/each}
 </ol>
@@ -96,5 +101,18 @@
     color: var(--text-secondary);
     margin-top: var(--space-xs);
     transition: color var(--duration-base);
+  }
+
+  .career-point-source {
+    display: inline-block;
+    font-size: var(--type-xs);
+    color: var(--accent-primary-text);
+    text-decoration: none;
+    margin-top: var(--space-2xs);
+  }
+
+  .career-point-source:hover,
+  .career-point-source:focus-visible {
+    text-decoration: underline;
   }
 </style>
