@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { observeSection, createSectionObserver } from './section-observer';
 import * as intersectionCore from './intersection-core';
-import { ANIMATION_CONFIG } from '../constants/config';
+import { ANIMATION_CONFIG } from '$lib/constants/config';
 
 // Mock intersection-core module
 vi.mock('./intersection-core', () => {

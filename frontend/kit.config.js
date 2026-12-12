@@ -10,6 +10,9 @@ const config = {
   // for more information about preprocessors
   preprocess: vitePreprocess(),
 
+  // Every component compiles in runes mode, so `export let` and `$:` fail the build.
+  compilerOptions: { runes: true },
+
   // Kit 3 dropped the built-in $lib alias in favour of #lib subpath imports;
   // this keeps the existing $lib imports resolving until they move over.
   alias: { $lib: 'src/lib' },

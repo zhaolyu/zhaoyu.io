@@ -16,7 +16,12 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FONT_FILES, buildStylesCss, unresolvedConventionTokens } from './design-system-styles.mjs';
+import {
+  FONT_FILES,
+  buildStylesCss,
+  rewriteFontUrls,
+  unresolvedConventionTokens,
+} from './design-system-styles.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const buildDir = join(root, 'build', 'design-system');
@@ -64,7 +69,7 @@ function inlineStyles(html) {
     if (!existsSync(assetPath)) return tag;
 
     inlined++;
-    return `<style>\n${readFileSync(assetPath, 'utf8')}\n</style>`;
+    return `<style>\n${rewriteFontUrls(readFileSync(assetPath, 'utf8'))}\n</style>`;
   });
 
   return { html: out, inlined };

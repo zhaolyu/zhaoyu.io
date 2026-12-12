@@ -8,6 +8,7 @@ import {
   buildStylesCss,
   declaredTokens,
   referencedTokens,
+  rewriteFontUrls,
   undocumentedTokenFamilies,
   unresolvedConventionTokens,
 } from '../../../scripts/design-system-styles.mjs';
@@ -124,5 +125,39 @@ describe('token reference parsing', () => {
     expect(unresolvedConventionTokens('use `--accent-imaginary`', tokensCss)).toEqual([
       '--accent-imaginary',
     ]);
+  });
+});
+
+describe('rewriteFontUrls', () => {
+  const shipped = FONT_FILES.map((f: { file: string }) => f.file.replace(/\.woff2$/, ''));
+
+  it('points every shipped face at ../fonts/, whatever the path or quoting', () => {
+    for (const name of shipped) {
+      for (const prefix of ['./', '/_app/immutable/assets/', '../_app/immutable/assets/']) {
+        expect(rewriteFontUrls(`a{src:url(${prefix}${name}.Ab_1-xYz.woff2) format("woff2")}`)).toBe(
+          `a{src:url(../fonts/${name}.woff2) format("woff2")}`,
+        );
+      }
+    }
+    expect(rewriteFontUrls(`a{src:url("./${shipped[0]}.Ab12.woff2")}`)).toBe(
+      `a{src:url("../fonts/${shipped[0]}.woff2")}`,
+    );
+  });
+
+  it('leaves what the bundle does not ship exactly as it is', () => {
+    for (const css of [
+      'a{src:url(./geist-mono-latin-ext-400-normal.DI-rJ0UV.woff2)}',
+      'a{src:url(./geist-sans-latin-400-normal.BOaIZNA2.woff)}',
+      'a{src:url(./source-serif-4-latin-700-normal.Abc.woff2)}',
+      'a{src:url(https://cdn.example.com/geist-sans-latin-400-normal.Abc.woff2)}',
+      'a{background:url(./logo.Abc.svg)}',
+    ]) {
+      expect(rewriteFontUrls(css)).toBe(css);
+    }
+  });
+
+  it('changes nothing on a second pass', () => {
+    const once = rewriteFontUrls(`a{src:url(./${shipped[1]}.Ab12.woff2)}`);
+    expect(rewriteFontUrls(once)).toBe(once);
   });
 });

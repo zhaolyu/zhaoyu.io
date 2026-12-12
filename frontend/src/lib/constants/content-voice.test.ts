@@ -6,6 +6,8 @@ import {
   SHAPE,
   BANNED_PHRASES,
   X_NOT_Y,
+  HINGE,
+  RATIONS,
   DASH,
   plain,
   wordCount,
@@ -21,12 +23,12 @@ import {
 
 /**
  * Voice discipline: the constructions that make prose read machine-made are
- * rationed by the `writer` skill, but a rationing table nobody executes is a
- * style guide, not a gate. This file executes it.
+ * rationed here. A rationing table nobody executes is a style guide, not a
+ * gate. This file executes it.
  *
  * Every rule, cap, and helper comes from ./voice-rules.ts, which
  * scripts/draft-lint.mjs also imports to lint a draft before it reaches this
- * file. One source: the writer skill's word caps and this test's once
+ * file. One source: a since-deleted skill's word caps and this test's once
  * disagreed (110-160 against 105-172) because they were stated twice.
  *
  * Two tiers, deliberately. The rules every note already satisfies are enforced
@@ -130,6 +132,17 @@ describe('banned constructions (every note)', () => {
       expect(uses, `${note.slug} uses the X-not-Y move ${uses} times`).toBeLessThanOrEqual(1);
     }
   });
+
+  it('keeps mid-sentence colons and semicolons to one per 30 words', () => {
+    for (const note of allNotes) {
+      const words = wordCount(note.content.join(' '));
+      const hinges = countOf(plain(note.content.map(withoutCode).join(' ')), HINGE);
+      expect(
+        hinges * RATIONS.wordsPerHinge,
+        `${note.slug} has ${hinges} hinges in ${words} words`,
+      ).toBeLessThanOrEqual(words);
+    }
+  });
 });
 
 describe(`voice rationing (notes dated ${VOICE_RULES_FROM} or later)`, () => {
@@ -142,6 +155,18 @@ describe(`voice rationing (notes dated ${VOICE_RULES_FROM} or later)`, () => {
       );
       const last = note.content[note.content.length - 1];
       expect(last, `${note.slug} does not close on an emphasised rule`).toMatch(/<strong>/);
+    }
+  });
+
+  it('emphasises at most twice per paragraph (essay paragraphs too)', () => {
+    for (const note of [...governed, ...essays]) {
+      for (const [i, chunk] of note.content.entries()) {
+        if (isBlock(chunk)) continue;
+        const n = countOf(chunk, /<strong>/g);
+        expect(n, `${note.slug} ¶${i + 1} has ${n} <strong> spans`).toBeLessThanOrEqual(
+          RATIONS.strongPerParagraph,
+        );
+      }
     }
   });
 

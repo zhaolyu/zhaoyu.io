@@ -66,10 +66,18 @@ export const BANNED_PHRASES: string[] = [
   'the reality is',
   'needless to say',
   'when it comes to',
+  'landscape',
+  'unlock',
+  'robust',
+  'at scale',
 ];
 
 /** The corpus's dominant rhetorical move: fine once, a tic twice. */
 export const X_NOT_Y = /\bis not\b[^.;]{2,60}?,\s*it(?:'s| is)\b/gi;
+/** A mid-sentence colon or semicolon: the interruption the dash used to make. */
+export const HINGE = /[;:](?=\s)/g;
+/** Rations that stack across a note rather than per sentence. */
+export const RATIONS = { wordsPerHinge: 30, strongPerParagraph: 2 };
 /** Em dash, en dash, or double hyphen: every glyph that does the dash's job. */
 export const DASH = /—|–|--/;
 
@@ -146,6 +154,25 @@ export function lintNote(note: NoteLike): Finding[] {
   if (hits.length) push('banned-phrase', 'note', hits.join(', '));
   const xy = countOf(plain(content.join(' ')), X_NOT_Y);
   if (xy > 1) push('x-not-y', 'note', `used ${xy} times, at most 1`);
+  const words = wordCount(content.join(' '));
+  const hinges = countOf(plain(content.map(withoutCode).join(' ')), HINGE);
+  if (hinges * RATIONS.wordsPerHinge > words)
+    push(
+      'hinge',
+      'note',
+      `${hinges} mid-sentence colons/semicolons in ${words} words, at most one per ${RATIONS.wordsPerHinge}`,
+    );
+  if (essay || governed)
+    content.forEach((c, i) => {
+      if (isBlock(c)) return;
+      const n = countOf(c, /<strong>/g);
+      if (n > RATIONS.strongPerParagraph)
+        push(
+          'strong-per-paragraph',
+          `¶${i + 1}`,
+          `${n} <strong> spans, at most ${RATIONS.strongPerParagraph}`,
+        );
+    });
 
   if (DASH.test(note.title || '')) push('dash', 'title', 'em dash, en dash, or double hyphen');
   content.forEach((c, i) => {
