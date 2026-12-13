@@ -5,7 +5,7 @@ import {
   isScrolledPast,
   checkInitialVisibility,
 } from './intersection-core';
-import { ANIMATION_CONFIG } from '../constants/config';
+import { ANIMATION_CONFIG } from '$lib/constants/config';
 
 // Test helper: Mock window.innerWidth
 const mockWindowWidth = (width: number) => {

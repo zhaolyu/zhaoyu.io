@@ -117,8 +117,7 @@ and `cta.secondary` are the two button labels. `identity` is the line under the 
 `roleTitle`, location. `tagline` is the OG card subtitle and repeats `headline.primary`;
 changing it means regenerating the site card (see [publish.md](publish.md)). The canon was
 set by owner decision on 2026-11-09 and replaced the craft-first hero of 2026-09-01. The
-visual rules for the hero live in `.interface-design/brief.md` and
-`.interface-design/system.md`.
+hero's visual tokens come from `frontend/src/app.css`.
 
 **Selected Work cards** (`builderProjects`, the `#work` section): `title`, `category`,
 `description`, `stack`, `status`, optional `metrics`, `source` and `link`. Each card opens

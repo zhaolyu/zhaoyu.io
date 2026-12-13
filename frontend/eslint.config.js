@@ -4,6 +4,21 @@ import tsParser from '@typescript-eslint/parser';
 import sveltePlugin from 'eslint-plugin-svelte';
 import globals from 'globals';
 
+// `$lib/...` aliases, never parent-relative paths. Sibling `./` imports (barrels,
+// a test importing its subject) are fine, and so is reaching out of src/ to
+// kit.config.js, scripts/ or src/app.css, which have no alias.
+const LIB_ALIASES_ONLY = [
+  'error',
+  {
+    patterns: [
+      {
+        regex: String.raw`^(\.\./)+(?!\.\./)(?!kit\.config|scripts/|app\.)`,
+        message: 'Import through a $lib/... alias instead of a parent-relative path.',
+      },
+    ],
+  },
+];
+
 export default [
   js.configs.recommended,
   {
@@ -48,6 +63,7 @@ export default [
       ],
       'no-unused-vars': 'off', // Use TypeScript version instead
       'no-undef': 'off', // TypeScript handles this
+      'no-restricted-imports': LIB_ALIASES_ONLY,
     },
   },
   // eslint-plugin-svelte v3 flat presets — sets the svelte parser for *.svelte
@@ -85,6 +101,7 @@ export default [
       // SPA at the domain root, so plain absolute hrefs are correct.
       'svelte/no-navigation-without-resolve': 'off',
       'no-undef': 'off', // TypeScript handles this
+      'no-restricted-imports': LIB_ALIASES_ONLY,
     },
   },
   {

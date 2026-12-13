@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import config from '../../../kit.config.js';
 
@@ -60,6 +63,19 @@ describe('CSP configuration', () => {
     // state the site shipped in until this was fixed.
     expect(scriptSrc).toContain('https://static.cloudflareinsights.com');
     expect(connectSrc).toContain('https://cloudflareinsights.com');
+  });
+
+  it('allows every inline script in app.html by its exact sha256', () => {
+    // Hash mode only covers the scripts SvelteKit emits. An inline script in
+    // app.html runs only if its hash is pinned in script-src, so an edit to it
+    // without a new hash ships a site whose theme script the browser refuses.
+    const html = readFileSync(resolve(process.cwd(), 'src/app.html'), 'utf8');
+    const bodies = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+    expect(bodies.length).toBeGreaterThan(0);
+    for (const body of bodies) {
+      const hash = `sha256-${createHash('sha256').update(body).digest('base64')}`;
+      expect(scriptSrc, 'recompute the app.html script hash in kit.config.js').toContain(hash);
+    }
   });
 
   it('carries no allowance left over from the retired Cost-Guard dashboard', () => {

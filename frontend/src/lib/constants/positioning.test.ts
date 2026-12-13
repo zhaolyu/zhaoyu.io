@@ -150,8 +150,7 @@ describe('one story on every surface', () => {
   it('describes the AI work only at the publicly disclosed level', () => {
     // Versant has said "AI-powered investing tools" in the next-generation
     // platform; nothing beyond that ships until CNBC announces (D7a). Owner
-    // decision 2026-12-01 (résumé v8.4, recorded in the writer skill's
-    // surfaces.md): he may be said to lead the video and AI product areas from
+    // decision 2026-12-01 (résumé v8.4): he may be said to lead the video and AI product areas from
     // product framing through delivery; stage, timing and cohort stay off.
     const ai = builderProjects.find((p) => p.title.startsWith('AI-Powered Investing Tools'));
     expect(ai?.description).toMatch(/AI-powered investing tools/);

@@ -57,6 +57,32 @@ export const FONT_FILES = [
   },
 ];
 
+/**
+ * Point the site stylesheet's @font-face URLs at the bundle's own fonts/.
+ *
+ * A card inlines the built CSS, whose font URLs name hashed build assets
+ * (./geist-sans-latin-400-normal.<hash>.woff2) the bundle does not ship. Every
+ * URL of a file in FONT_FILES becomes ../fonts/<file> (cards sit one folder
+ * below the bundle root). Any other URL is left as it is: another subset or
+ * weight, a .woff, a remote URL.
+ *
+ * @param {string} css
+ * @returns {string}
+ */
+export function rewriteFontUrls(css) {
+  const escape = (/** @type {string} */ s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const names = FONT_FILES.map((f) => escape(f.file.replace(/\.woff2$/, ''))).join('|');
+  const url = new RegExp(
+    `url\\(\\s*(["']?)(?![a-z][a-z0-9+.-]*:|//)(?:[^"')]*/)?(${names})\\.[A-Za-z0-9_-]+\\.woff2\\1\\s*\\)`,
+    'g',
+  );
+  return css.replace(
+    url,
+    (_, /** @type {string} */ quote, /** @type {string} */ name) =>
+      `url(${quote}../fonts/${name}.woff2${quote})`,
+  );
+}
+
 /** The metric-matched fallback faces app.css declares, one per text face. */
 export const FALLBACK_FAMILIES = ['Geist Sans Fallback', 'Source Serif 4 Fallback'];
 

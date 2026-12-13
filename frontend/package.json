@@ -15,11 +15,14 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "prepare": "git -C .. config core.hooksPath frontend/.husky || true",
     "og": "node scripts/generate-og-images.mjs",
     "tokens": "node scripts/build-tokens-css.mjs",
     "prebuild": "pnpm tokens",
-    "design-system": "node scripts/build-design-system.mjs"
+    "design-system": "node scripts/build-design-system.mjs",
+    "draft-lint": "node scripts/draft-lint.mjs",
+    "artifact-guard": "node scripts/artifact-guard.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -49,7 +52,11 @@
   },
   "lint-staged": {
     "*.{ts,js,svelte}": [
-      "eslint --fix"
+      "eslint --fix",
+      "prettier --check"
+    ],
+    "*.{json,md,css,html}": [
+      "prettier --check"
     ]
   },
   "type": "module",

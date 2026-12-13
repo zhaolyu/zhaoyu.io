@@ -54,7 +54,7 @@ when the paragraph contains apostrophes (matches the existing file).
 
 Note bodies set in Source Serif 4 (`--font-serif`) at the `--measure-prose` reading width;
 `<code>` renders in mono, which the design system reserves for identifiers and measured
-values (`.interface-design/system.md`), so it is never a way to add emphasis.
+values, so it is never a way to add emphasis.
 
 ## Banned and rationed
 

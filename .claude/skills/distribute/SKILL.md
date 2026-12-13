@@ -5,11 +5,6 @@ description: Turn a note that is already live on zhaoyu.io into a channel draft 
 
 # distribute
 
-The site is Positioning. The 2×/week note lane is Repetition. This skill is the third
-factor, and without it the other two do not compound: *Authority = Positioning +
-Distribution + Repetition, and all three have to operate simultaneously.* A note nobody
-is routed to is a note that only the already-convinced will read.
-
 **This skill drafts. It never posts.** Publishing to an external account is the user's
 action, in their own client, every time. Do not offer to post, and do not ask for
 credentials.
@@ -73,21 +68,17 @@ director who will not read 300 words on a feed.
 - First person, assertive about what you did, hedged about what you predict.
 - No hashtag stacks. Two or three at most, or none.
 - No emoji bullets. No "🚀". No "Here's the thing:".
-- The banned list from [`../writer/references/voice.md`](../writer/references/voice.md)
-  applies unchanged, and so does the em-dash ban (en dashes and double hyphens too). The
-  tells that make prose read machine-made are *more* visible in a short post, not less.
+- `BANNED_PHRASES` (in `frontend/src/lib/constants/voice-rules.ts`) and the dash ban (en
+  dashes and double hyphens too) apply unchanged; no gate runs on a post, so check by hand.
+  The tells are *more* visible in a short post, not less.
 - Never open with "I'm excited to share."
 
-## Disclosure — identical boundaries, higher stakes
+## Disclosure
 
-Everything in [`../../../PUBLISHING.md`](../../../PUBLISHING.md) applies. A LinkedIn post
-is a public surface with the user's name and employer attached, so:
-
-- Every employer-related number traces to `SOURCES` in `content.ts` and carries its basis.
-- Nothing Versant or CNBC has not publicly disclosed appears in the post.
-- No third-party private information — colleagues, partners, vendors.
-- Never invent a receipt, a metric, a date, or an outcome. If the post wants a number the
-  note does not have, write the sentence so it does not need one.
+The disclosure and scope rules in the repo's `CLAUDE.md` apply unchanged, with higher
+stakes: the post carries the user's name and employer. Use only the receipts the note
+already carries; if the post wants a number the note does not have, write the sentence so
+it does not need one.
 
 ## Repetition is allowed, duplication is not
 

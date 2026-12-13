@@ -65,7 +65,7 @@ describe('mental models registry', () => {
   });
 
   it('carries no em dashes anywhere in the registry', () => {
-    // writer skill non-negotiable 6. content-voice.test.ts covers notesData;
+    // No em dashes in site copy. content-voice.test.ts covers notesData;
     // a new surface with its own constant file would otherwise sit outside it.
     for (const model of MENTAL_MODELS) {
       const prose = [

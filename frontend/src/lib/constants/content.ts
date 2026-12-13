@@ -6,7 +6,7 @@
  * llms.txt, OG cards) carries a public source from `SOURCES`, and nothing
  * Versant/CNBC has not disclosed publicly is stated anywhere. Role and scope
  * are described loudly; internal specifics are not. `disclosure-guard.test.ts`
- * enforces the deny-list; `content.test.ts` enforces the source rule.
+ * enforces the figure-shape allowlist; `content.test.ts` enforces the source rule.
  */
 
 import type { FeatureFlag } from '$lib/constants/config';

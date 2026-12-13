@@ -25,12 +25,18 @@ on:
     # Run CI on PRs targeting any branch (including feature/... branches)
     # Skip CI for documentation-only changes. Workflow changes deliberately
     # DO run CI — ignoring '.github/**' meant workflow edits got zero checks.
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
-      - '.gitignore'
-      - '.prettierrc'
-      - 'LICENSE'
+    # Markdown under frontend/ still runs it: prettier checks it, and
+    # .design-sync/conventions.md is read by a test and the design bundle.
+    # Order matters: a later pattern overrides an earlier one.
+    # workflows.test.ts pins this filter.
+    paths:
+      - '**'
+      - '!**.md'
+      - 'frontend/**.md'
+      - '.github/**'
+      - '!docs/**'
+      - '!.gitignore'
+      - '!LICENSE'
 
 # Prevent concurrent runs for the same branch/PR
 # Cancels in-progress runs when a new commit is pushed
@@ -107,6 +113,10 @@ jobs:
         working-directory: frontend
         run: pnpm run lint
         continue-on-error: false
+
+      - name: Format check
+        working-directory: frontend
+        run: pnpm run format:check
 
   test:
     if: github.event.pull_request.draft == false
