@@ -118,9 +118,9 @@
   <p class="eyebrow">Fleet record</p>
   <h1>Every unattended agent run on my machine is recorded, judged by its receipts, and priced.</h1>
   <p class="page-description">
-    A fleet of scheduled Claude Code routines runs my research pipeline: two Discord digests, a
-    morning brief, a Thursday loop closer, a Saturday book review, and a nightly operator pass that
-    proposes fixes to the harness itself. Each run gets a process verdict from its hook receipts and
+    A fleet of scheduled Claude Code routines runs a set of standing jobs: a morning brief, two feed
+    digests each weekday, weekly reviews, and a nightly operator pass that proposes fixes to
+    the harness itself. Each run gets a process verdict from its hook receipts and
     a list-rate cost, in a ledger I built for the purpose. The numbers below are the closed days of
     that ledger, published by the same fleet. This page reads that file on every visit. When it
     cannot, it shows the copy committed with the page and says so.
