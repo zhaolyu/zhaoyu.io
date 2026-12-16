@@ -348,7 +348,7 @@
   ],
   "routines": [
     {
-      "name": "asklivermore-x-feed-daily",
+      "name": "feed-ingest-daily",
       "cadence": "0 7 * * *",
       "runs": 24,
       "first_run": "2026-10-03",
@@ -366,7 +366,7 @@
       "verified_share": 0.33
     },
     {
-      "name": "equity-morning-brief",
+      "name": "morning-brief",
       "cadence": "45 7 * * 1-5",
       "runs": 19,
       "first_run": "2026-09-27",
@@ -375,16 +375,7 @@
       "verified_share": 1
     },
     {
-      "name": "equity-broker-fills",
-      "cadence": "5 7 * * 1-6",
-      "runs": 18,
-      "first_run": "2026-10-05",
-      "last_run": "2026-10-24",
-      "median_usd": 0.27,
-      "verified_share": 1
-    },
-    {
-      "name": "equity-discord-digest",
+      "name": "feed-digest-am",
       "cadence": "15 7 * * 1-5",
       "runs": 18,
       "first_run": "2026-09-28",
@@ -393,7 +384,7 @@
       "verified_share": 1
     },
     {
-      "name": "equity-discord-digest-eod",
+      "name": "feed-digest-pm",
       "cadence": "15 16 * * 1-5",
       "runs": 17,
       "first_run": "2026-10-03",
@@ -402,16 +393,7 @@
       "verified_share": 1
     },
     {
-      "name": "equity-handoff-resume",
-      "cadence": null,
-      "runs": 14,
-      "first_run": "2026-10-05",
-      "last_run": "2026-10-23",
-      "median_usd": 0.17,
-      "verified_share": null
-    },
-    {
-      "name": "equity-loop-closer",
+      "name": "weekly-loop-closer",
       "cadence": "0 8 * * 4",
       "runs": 7,
       "first_run": "2026-09-24",
@@ -438,34 +420,7 @@
       "verified_share": 1
     },
     {
-      "name": "weekly-executive-circle-pull",
-      "cadence": "0 9 * * 1",
-      "runs": 4,
-      "first_run": "2026-10-05",
-      "last_run": "2026-10-24",
-      "median_usd": 1.14,
-      "verified_share": 1
-    },
-    {
-      "name": "check-exocortex-ideas-2026-10-04",
-      "cadence": null,
-      "runs": 3,
-      "first_run": "2026-09-27",
-      "last_run": "2026-10-04",
-      "median_usd": 0.36,
-      "verified_share": null
-    },
-    {
-      "name": "equity-broker-capture-weekly",
-      "cadence": "30 7 * * 6",
-      "runs": 3,
-      "first_run": "2026-10-10",
-      "last_run": "2026-10-24",
-      "median_usd": 0.8,
-      "verified_share": 1
-    },
-    {
-      "name": "equity-weekly-book-review",
+      "name": "weekly-review",
       "cadence": "15 9 * * 6",
       "runs": 3,
       "first_run": "2026-10-10",
@@ -474,49 +429,13 @@
       "verified_share": 1
     },
     {
-      "name": "check-fleet-review-2026-10-11",
-      "cadence": null,
-      "runs": 2,
-      "first_run": "2026-10-06",
-      "last_run": "2026-10-11",
-      "median_usd": 1.28,
-      "verified_share": null
-    },
-    {
-      "name": "check-tripwire-4fc62b8e-2026-10-12",
-      "cadence": null,
-      "runs": 2,
-      "first_run": "2026-10-04",
-      "last_run": "2026-10-12",
-      "median_usd": 0.39,
-      "verified_share": null
-    },
-    {
-      "name": "exocortex-ideas-capture",
-      "cadence": null,
-      "runs": 2,
+      "name": "other routines",
+      "cadence": "mixed",
+      "runs": 51,
       "first_run": "2026-09-26",
-      "last_run": "2026-09-26",
-      "median_usd": 0.6,
-      "verified_share": null
-    },
-    {
-      "name": "exocortex-ideas-counter",
-      "cadence": null,
-      "runs": 2,
-      "first_run": "2026-09-26",
-      "last_run": "2026-09-26",
-      "median_usd": 1.31,
-      "verified_share": null
-    },
-    {
-      "name": "exocortex-daily-pull",
-      "cadence": null,
-      "runs": 1,
-      "first_run": "2026-10-24",
       "last_run": "2026-10-24",
-      "median_usd": 0.46,
-      "verified_share": null
+      "median_usd": 0.33,
+      "verified_share": 1
     }
   ]
 }

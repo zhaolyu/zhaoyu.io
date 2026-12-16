@@ -81,6 +81,28 @@ describe('parseFleetRecord', () => {
       expect(text, `sample contains excluded field ${key}`).not.toContain(key);
     }
   });
+
+  it('names only routines under the public labels the publisher uses', () => {
+    // The publisher names a routine only under a label on its allowlist and
+    // folds the rest into one row. The committed fallback can be what renders,
+    // so it holds the same line: an allowlist, which names nothing it hides.
+    const PUBLIC_LABELS = new Set([
+      'fleet-daily-operator',
+      'fleet-weekly-review',
+      'zhaoyu-io-note-draft',
+      'feed-ingest-daily',
+      'morning-brief',
+      'feed-digest-am',
+      'feed-digest-pm',
+      'weekly-loop-closer',
+      'weekly-review',
+      'other routines',
+    ]);
+    const rec = parseFleetRecord(sample);
+    for (const r of rec!.routines) {
+      expect(PUBLIC_LABELS.has(r.name), `unlisted routine name ${r.name}`).toBe(true);
+    }
+  });
 });
 
 describe('cronToWords', () => {
