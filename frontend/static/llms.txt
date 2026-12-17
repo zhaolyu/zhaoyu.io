@@ -112,6 +112,7 @@
 
 The full, always-current index lives at https://zhaoyu.io/blog. Highlights:
 
+- [My Fleet's Worst Number Was a Harness Gap, Not an Agent Failure](https://zhaoyu.io/blog/the-worst-number-was-a-harness-gap)
 - [A Judge Pays for Itself on One Kind of Sentence](https://zhaoyu.io/blog/seventeen-judge-passes-for-four-drafts)
 - [Merged Is Not Running: Three Ways a Landed Fix Stays Out of Force](https://zhaoyu.io/blog/merged-is-not-running)
 - [A Self-Hosted Agent Fleet Inherits Its Host's Restart Window](https://zhaoyu.io/blog/a-self-hosted-fleet-inherits-its-hosts-restart-window)
