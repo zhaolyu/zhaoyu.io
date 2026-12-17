@@ -249,6 +249,52 @@ export interface NotesData {
 export const notesData: NotesData = {
   notes: [
     {
+      slug: 'the-worst-number-was-a-harness-gap',
+      title: "My Fleet's Worst Number Was a Harness Gap, Not an Agent Failure",
+      date: 'Dec 2026',
+      dateISO: '2026-12-17',
+      tags: ['Verification', 'Reliability', 'Agent Architecture'],
+      sources: [
+        {
+          label:
+            "First-hand: the fleet ledger's records of the nightly operator's 37 edit runs, each with its process verdict, its passed and failed check counts and the worktrees it touched",
+          ref: 'forge bin/_ledger.cjs read-only query of ledger.run, 2026-12-15 (routine fleet-daily-operator, edit runs 2026-10-04 to 2026-12-12; fleet edit runs from 2026-09-20); local mirror .forge-state/ledger/runs.jsonl',
+          host: 'windows (the fleet host, where the ledger was queried)',
+          verified_on: '2026-12-15',
+        },
+        {
+          label:
+            "First-hand: the harness's hook receipts and per-session records for the nine unverified runs and for the operator's runs of late October and early November, which show what each run edited, which worktrees it left unchecked and which checks the harness counted",
+          ref: 'forge .forge-state/agent-receipts/{08b9ab5e,f14ca809,630fcec9,134b74af,387b9bd4,8cfa4ad3,d6f7c56a,ea4f9ba2,58091245,fdde26d4,d03d4ad8,77837ee1}*.jsonl and .forge-state/agent-session/<session>/dirty-roots',
+          host: 'windows (the fleet host)',
+          verified_on: '2026-12-17',
+        },
+        {
+          label:
+            "First-hand: the harness's friction log entry tracing the first seven misses, written after three weekly reviews had counted them as sessions that ended with unverified edits, with its fixes of October 27, November 9 and November 14",
+          ref: 'forge 9f85bc1:docs/setup/friction.md (entry of 2026-10-25); fixes c9fe2f3 (2026-10-27) and d0952a6 (2026-11-14); 72656c8:docs/setup/friction.md:115 and :195 (fix record of 2026-11-09)',
+          host: 'windows (the fleet host)',
+          verified_on: '2026-12-15',
+        },
+        {
+          label:
+            "First-hand: the nightly operator's own run reports for the nine runs, with each check's result, and its records for December 1, which show the declared check passing after the last edit, the worktree still listed as unverified, and the re-run timing out at 1,500 seconds",
+          ref: 'forge .forge-state/operator/2026-10-04.md to 2026-12-01.md (2026-12-01.md:157); .forge-state/agent-session/58091245*/dirty-roots and verify-log; ~/.claude/routine-runs/fleet-daily-operator/scratch/rv-a44.out',
+          host: 'windows (the fleet host)',
+          verified_on: '2026-12-17',
+        },
+        {
+          label:
+            "This site, Fleet Record: the live ledger the note's figures come from, with each routine's verified share",
+          href: 'https://zhaoyu.io/fleet',
+        },
+      ],
+      content: [
+        "<p>None of the nine unverified edit runs behind the lowest verified share in my agent fleet ended on a check that finished red. The share is the nightly operator's, a routine that proposes harness fixes, and the ledger behind <a href='/fleet'>the Fleet Record</a> counts an edit run verified only when the harness watched its declared check pass after the last edit. As of December 14 the operator had 28 of 37, a lifetime 76%, against a fleet near 95%. In seven misses a worktree where the run had changed only docs got a spec or link check instead of the declared one, which the operator's instructions did not require there. Three ran the declared check in the shell, where the harness could not yet credit it, and for one that was the only gap. The last, on December 1, passed its declared check after its last edit, but the harness never cleared that worktree, and the re-run its stop gate then demanded hit the 1,500-second limit.</p>",
+        "<p>In October my weekly review counted the early misses as sessions that ended with unverified edits, a tally that reads as the agent's. An October 25 trace put the causes outside the agent, in its instructions and a stop gate that never ran for routines, fixed by November 14. Since October 27 the operator has 25 of 26 verified, partly its own doing, as it ran the declared check on docs worktrees before its instructions asked. Verified is a process verdict, not a claim the work was right. Earlier notes placed failures in <a href='/blog/agent-failures-are-loop-failures'>the loop</a> and <a href='/blog/your-checks-are-lying-to-you'>checks that fail open</a>, and this adds a metric that files a harness gap under the agent. I am still learning to sort misses by what the harness did with the declared check, which my weekly review does not yet do. <strong>Before you blame the agent, check what checked it.</strong></p>",
+      ],
+    },
+    {
       slug: 'seventeen-judge-passes-for-four-drafts',
       title: 'A Judge Pays for Itself on One Kind of Sentence',
       date: 'Nov 2026',

@@ -11,6 +11,18 @@
       "Team practices"
     ]
   },
+  "the-worst-number-was-a-harness-gap": {
+    "slug": "the-worst-number-was-a-harness-gap",
+    "kind": "note",
+    "eyebrow": "ENGINEERING NOTE · DEC 2026",
+    "title": "My Fleet's Worst Number Was a Harness Gap, Not an Agent Failure",
+    "subtitle": "",
+    "footnote": [
+      "Verification",
+      "Reliability",
+      "Agent Architecture"
+    ]
+  },
   "seventeen-judge-passes-for-four-drafts": {
     "slug": "seventeen-judge-passes-for-four-drafts",
     "kind": "note",
