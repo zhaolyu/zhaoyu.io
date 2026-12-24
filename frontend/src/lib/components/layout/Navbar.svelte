@@ -15,7 +15,7 @@
     { name: '/about', href: '/#about' },
     { name: '/writing', href: '/blog' },
     { name: '/models', href: '/models' },
-    { name: '/work', href: '/#work' },
+    { name: '/work', href: '/work' },
     { name: '/ai-thesis', href: '/ai-manifesto' },
     { name: '/contact', href: '/#connect' },
   ];

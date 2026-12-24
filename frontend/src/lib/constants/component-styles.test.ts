@@ -77,7 +77,7 @@ const LITERAL_ALLOWANCE: Record<string, number> = {
   'src/lib/components/features/work/WorkSection.svelte': 5,
   'src/lib/components/layout/Navbar.svelte': 39,
   'src/lib/components/layout/StandaloneNavbar.svelte': 11,
-  'src/lib/components/layout/TelemetryFooter.svelte': 18,
+  'src/lib/components/layout/TelemetryFooter.svelte': 14,
   'src/lib/components/layout/ThemeToggle.svelte': 11,
   'src/lib/components/ui/BrowserMock.svelte': 16,
   'src/lib/components/ui/SectionHeader.svelte': 9,

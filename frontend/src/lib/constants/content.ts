@@ -874,6 +874,8 @@ export interface BuilderProject {
    * the order (see groupSelectedWork). At most one card carries it.
    */
   diagram?: 'migration-arch';
+  /** Shown on the landing page; every card, flagship or not, is on /work. */
+  flagship?: boolean;
   /** Only shown when the named flag is enabled in FEATURE_FLAGS. */
   featureFlag?: FeatureFlag;
 }
@@ -891,6 +893,7 @@ export const builderProjects: BuilderProject[] = [
   {
     title: 'CNBC.com Next-Gen Rebuild',
     category: 'professional',
+    flagship: true,
     description:
       "Rebuilt the web roadmap around the decision each milestone requires, so teams advance on demonstrated builds and traced evidence instead of status reports. I co-lead the ~20-engineer CNBC.com rebuild across three teams (web, video, and market data) and lead its video and AI product areas from product framing through delivery. I also define how upstream services shape the data graph's responses, so web, apps, and OTT share one implementation of the rules instead of three.",
     stack: ['React', 'Edge Caching', 'GraphQL', 'Micro-Frontends'],
@@ -903,6 +906,7 @@ export const builderProjects: BuilderProject[] = [
   {
     title: 'Shared Auth Platform',
     category: 'professional',
+    flagship: true,
     description:
       'Chose one shared auth library for sign-in, session, checkout, and entitlements over rebuilding them. I built it and integrated it into four web codebases, the legacy site and three rebuild apps, on one login and entitlement model. After two releases failed, on a checkout edge case and on config drift, I required a full user- and subscription-flow test plan on production config. The third release shipped clean.',
     stack: ['TypeScript', 'Shared Library', 'Entitlements', 'Release Testing'],
@@ -915,6 +919,7 @@ export const builderProjects: BuilderProject[] = [
   {
     title: 'AI Engineering Standard',
     category: 'professional',
+    flagship: true,
     description:
       'Set the standard for how 20+ engineers use AI coding tools in production, so AI-assisted code clears the same bar as hand-written code. I created the AI Integration Lead role, made automated quality gates (static analysis, tests, security, and AI code review) the bar a change has to clear, and defined the path every change takes from design review to QE.',
     stack: ['AI Coding Tools', 'CI Quality Gates', 'Code Review', 'QE'],
@@ -940,6 +945,7 @@ export const builderProjects: BuilderProject[] = [
   {
     title: 'AI-Powered Investing Tools (Frontend Architecture)',
     category: 'professional',
+    flagship: true,
     description:
       "Put the AI-powered investing tools in CNBC's next-generation platform on a structured-output contract, so what the model returns renders as typed components the frontend can rely on. Their frontend architecture follows patterns from CNBC's first AI product, which I took from zero to one as its only frontend engineer and the product/tech bridge across design, product, backend, and editorial. There I designed the contract that turns model output into interactive UI.",
     stack: ['Structured Output', 'React', 'TypeScript', 'HCI'],
@@ -991,6 +997,7 @@ export const builderProjects: BuilderProject[] = [
   {
     title: 'OB1: Exocortex Retrieval Layer',
     category: 'independent',
+    flagship: true,
     description:
       'The retrieval layer over a personal knowledge vault of atomic, cross-linked claims. The vault stays the source of truth; OB1 projects it into Supabase and serves it over MCP, so an agent in any client starts with my accumulated judgment instead of a blank context window.',
     stack: ['MCP', 'Supabase', 'pgvector', 'TypeScript'],
@@ -1010,7 +1017,7 @@ export interface NarrativeBio {
 export const narrativeBio: NarrativeBio = {
   title: roleTitle,
   paragraphs: [
-    `${scopeLine} The three teams are web, video, and market data. I make the calls a multi-team program turns on, such as one shared login and entitlement model instead of two, or milestones gated on evidence rather than status, and I grow the leads to carry them. ${tenureLine}`,
+    `${scopeLine} The three teams are web, video, and market data. I make the calls a multi-team program turns on, such as one shared login and entitlement model instead of two, or milestones gated on evidence rather than status, and I grow the leads to carry them. ${tenureLine} After managing at NBCUniversal I deliberately went back to hands-on engineering, as Principal Software Engineer (July 2025 to April 2026) through the spinoff. Then I returned to management.`,
     'I set the standard for how 20+ engineers use AI coding tools in production, and created the AI Integration Lead role. AI-assisted code clears the same bar as hand-written code: the same automated quality gates, and the same path from design review to QE.',
     "I built the frontend of CNBC's first AI product from zero to one, working with design, product, backend, and editorial. Its patterns now set the frontend architecture for the AI-powered investing tools in CNBC's next-generation platform. Those tools are one of the two product areas I lead in the rebuild from product framing through delivery. The other is CNBC.com's video experiences: live TV, full episodes, vertical video, and live events, across two players.",
     'I grow engineers by widening their scope, and much of the coaching is not technical. An engineer can be right and still lose the room, so we work on how a decision gets presented to design and product, until their influence catches up with their judgment.',
@@ -1091,36 +1098,6 @@ export const agentEraModels: AgentEraModel[] = [
     title: 'Judgment you already paid for',
     line: 'Settled tradeoffs must be retrievable by meaning, not memory, or every agent session re-derives them from a blank context window.',
     slug: 'agents-re-derive-judgment-you-already-paid-for',
-  },
-];
-
-export interface FooterManifestoItem {
-  title: string;
-  body: string;
-}
-
-/**
- * Footer manifesto blurbs — the single source for TelemetryFooter's grid.
- * The forward echo: the agent-era models, so the last thing a reader sees
- * points where the work is going. The platform-era foundations live in the
- * Mental Models section's code standards.
- */
-export const footerManifesto: FooterManifestoItem[] = [
-  {
-    title: 'Fail-Closed > Fail-Open',
-    body: 'A check that cannot say "I could not run" certifies nothing; its green eventually hides the failure it was hired to catch.',
-  },
-  {
-    title: 'Receipts > Done',
-    body: 'An agent declaring "done" is self-attestation, so the diff, the test run, and the artifact are non-negotiable.',
-  },
-  {
-    title: 'Loop > Model',
-    body: 'Agent failures are loop failures, so reliability comes from boundaries, definitions of done, and receipts, not from a smarter model.',
-  },
-  {
-    title: 'Spec > Speed',
-    body: 'When agents produce working code from any sufficiently precise description, the specification is the primary artifact and typing speed stops being the constraint.',
   },
 ];
 

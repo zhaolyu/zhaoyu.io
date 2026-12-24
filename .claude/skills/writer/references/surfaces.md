@@ -119,7 +119,8 @@ changing it means regenerating the site card (see [publish.md](publish.md)). The
 set by owner decision on 2026-11-09 and replaced the craft-first hero of 2026-09-01. The
 hero's visual tokens come from `frontend/src/app.css`.
 
-**Selected Work cards** (`builderProjects`, the `#work` section): `title`, `category`,
+**Selected Work cards** (`builderProjects`: the four or five marked `flagship` in the landing
+page's `#work` section, all of them on `/work`): `title`, `category`,
 `description`, `stack`, `status`, optional `metrics`, `source` and `link`. Each card opens
 on the decision, then the mechanism, then the outcome, and every line traces to the master
 résumé (owner decision 2026-12-01, résumé v8.4). The CNBC cards (`professional`) render in
@@ -143,10 +144,6 @@ Keep the through-line: builds the systems teams run on. The IC→EM→IC→EM pa
 section ("Strong opinions, weakly held.") under "Platform-era foundations, still
 load-bearing", each `title` + 2 short paragraphs (35–55 words each). Each
 card ties an engineering principle to its business consequence.
-
-**Footer manifesto** (`footerManifesto`) — 4 items. `title` is 3–5 words, ideally an
-asymmetric comparison (`Receipts > Done`, `Loop > Model`). `body` is one sentence, 20–30 words,
-stating the rule and its justification, with no digits (`content.test.ts`).
 
 **Social descriptions** (`socialDescriptions`, a plain constant) — `meta` is exactly
 `roleTitle` + ". " + `scopeLine`, within 160 characters (enforced by `positioning.test.ts`). It is the

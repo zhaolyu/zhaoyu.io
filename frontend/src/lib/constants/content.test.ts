@@ -8,7 +8,6 @@ import {
   sourcedFigureValues,
   SOURCES,
   heroContent,
-  footerManifesto,
   notesData,
 } from './content';
 
@@ -65,12 +64,6 @@ describe('supportingFigures', () => {
 });
 
 describe('figures stay where they are load-bearing', () => {
-  it('keeps the footer manifesto free of numbers', () => {
-    for (const item of footerManifesto) {
-      expect(item.body, item.title).not.toMatch(/\d/);
-    }
-  });
-
   it('keeps the hero bio to one figure', () => {
     expect((heroContent.bio.match(/\d[\d.,]*[KM%]?/g) ?? []).length).toBeLessThanOrEqual(1);
   });

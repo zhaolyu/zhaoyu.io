@@ -96,12 +96,12 @@
 </script>
 
 <svelte:head>
-  <title>AI Thesis · Zhao Yu</title>
+  <title>The Factory Is Going Dark · AI Thesis · Zhao Yu</title>
   <meta name="description" content={description} />
 
   <meta property="og:type" content="article" />
   <meta property="og:url" content="{SITE_URL}/ai-manifesto" />
-  <meta property="og:title" content="AI Thesis · Zhao Yu" />
+  <meta property="og:title" content="The Factory Is Going Dark · AI Thesis · Zhao Yu" />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={SITE_CARD_IMAGE} />
   {#each ogTags as tag (`${tag.property}:${tag.content}`)}
@@ -109,7 +109,7 @@
   {/each}
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="{SITE_URL}/ai-manifesto" />
-  <meta property="twitter:title" content="AI Thesis · Zhao Yu" />
+  <meta property="twitter:title" content="The Factory Is Going Dark · AI Thesis · Zhao Yu" />
   <meta property="twitter:description" content={description} />
   <meta property="twitter:image" content={SITE_CARD_IMAGE} />
   <link rel="canonical" href="{SITE_URL}/ai-manifesto" />
@@ -125,7 +125,7 @@
   <div class="container">
     <!-- Header -->
     <div class="header">
-      <span class="tag">Working Thesis</span>
+      <span class="tag">AI Thesis</span>
       <h1>The Factory<br />Is Going Dark</h1>
       <div class="date">Published {DATE_PUBLISHED} · Updated {DATE_MODIFIED}</div>
     </div>

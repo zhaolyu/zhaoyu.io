@@ -22,7 +22,7 @@
   <SectionHeader badge="Writing" headline="Engineering Notes." accentText="" />
   <div class="section-description">
     Architectural decisions, performance constraints, and trade-offs from production. Every note
-    carries a receipt. The working thesis behind them:
+    carries a receipt. The AI thesis behind them:
     <a class="thesis-link" href="/ai-manifesto">The Factory Is Going Dark &rarr;</a>
   </div>
 

@@ -56,6 +56,14 @@ Every advisory finding gets a disposition next to it: taken, overruled with a re
 owner decision, or follow-up. An edit made after a PASS is either disclosed in the PR
 body or re-judged; a verdict describes the text it read, not the text that shipped.
 
+## The pass ceiling: three
+
+A draft gets at most three judge passes, the first included (owner decision, 2026-12-24).
+A re-judge after a fix reads the changed sentences and what they rest on, not the whole
+draft again. If the third pass still FAILs, stop: do not fix and resubmit. Give the owner
+the open findings, and the owner cuts the sentence or parks the draft. Calibration runs on
+the fixture do not count as passes.
+
 ## Rubric: counts before impressions
 
 Run in order. Every finding must quote its evidence or show its arithmetic.

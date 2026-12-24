@@ -47,7 +47,7 @@
 </svelte:head>
 
 <main id="main" class="work-page">
-  <a href="/#work" class="back-link">&larr; Selected work</a>
+  <a href="/work" class="back-link">&larr; Selected work</a>
   <CaseStudyArticle {study} />
 </main>
 

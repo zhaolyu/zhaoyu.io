@@ -228,7 +228,7 @@
       <h2>Light</h2>
       <SectionHeader badge="Selected Work & Systems">
         Systems I've architected,<br />
-        <span class="headline-accent">from CNBC to architectural sandboxes.</span>
+        <span class="headline-accent">from CNBC to an architectural sandbox.</span>
       </SectionHeader>
     </section>
     <section class="ds-section dark ds-dark-scope">

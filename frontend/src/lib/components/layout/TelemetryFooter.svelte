@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { footerManifesto, notesData } from '$lib/constants/content';
+  import { notesData } from '$lib/constants/content';
 
   /** The footer points forward: the newest note, not a repeated résumé figure. */
   const latest = notesData.notes[0];
@@ -7,15 +7,6 @@
 
 <footer class="terminal-footer">
   <div class="footer-container">
-    <div class="manifesto-grid">
-      {#each footerManifesto as item (item.title)}
-        <div class="manifesto-item">
-          <h3>{item.title}</h3>
-          <p>{item.body}</p>
-        </div>
-      {/each}
-    </div>
-
     <div class="status-bar">
       <div class="status-group">
         <div class="status-item">
@@ -66,30 +57,6 @@
   .footer-container {
     max-width: 72rem;
     margin: 0 auto;
-  }
-
-  /* ── Manifesto grid ── */
-
-  .manifesto-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
-    gap: 2.5rem;
-    margin-bottom: 5rem;
-  }
-
-  .manifesto-item h3 {
-    font-size: var(--type-xs);
-    color: var(--accent-on-inverse);
-    letter-spacing: var(--tracking-widest);
-    margin-bottom: 0.75rem;
-    font-weight: var(--weight-bold);
-    text-transform: uppercase;
-  }
-
-  .manifesto-item p {
-    font-size: var(--type-sm);
-    line-height: var(--leading-relaxed);
-    color: var(--text-on-inverse-muted);
   }
 
   /* ── Status bar ── */
