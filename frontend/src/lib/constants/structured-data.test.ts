@@ -93,12 +93,12 @@ describe('articleJsonLd', () => {
     const a = articleJsonLd({
       headline: 'h',
       description: 'd',
-      path: '/ai-manifesto',
+      path: '/ai-thesis',
       datePublished: '2026-07-01',
       keywords: 'k',
     });
     expect(a.dateModified).toBe('2026-07-01');
-    expect(a.url).toBe('https://zhaoyu.io/ai-manifesto');
+    expect(a.url).toBe('https://zhaoyu.io/ai-thesis');
     expect(a.image).toMatch(/og\/site\.png$/);
   });
 });
@@ -153,7 +153,7 @@ describe('article routes keep the promises their head makes', () => {
   const routes = [
     'src/routes/(main)/blog/[slug]/+page.svelte',
     'src/routes/(main)/work/[slug]/+page.svelte',
-    'src/routes/(standalone)/ai-manifesto/+page.svelte',
+    'src/routes/(standalone)/ai-thesis/+page.svelte',
   ];
   const read = (rel: string) =>
     readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../../', rel), 'utf8');

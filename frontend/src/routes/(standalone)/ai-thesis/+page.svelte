@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ROUTES } from '$lib/constants/routes';
   import '@fontsource/dm-serif-display';
   import '@fontsource/jetbrains-mono/400.css';
   import '@fontsource/jetbrains-mono/600.css';
@@ -37,7 +38,7 @@
     articleJsonLd({
       headline: 'The Factory Is Going Dark: a Working Thesis on AI-Augmented Engineering',
       description,
-      path: '/ai-manifesto',
+      path: ROUTES.AI_THESIS,
       datePublished: DATE_PUBLISHED,
       dateModified: DATE_MODIFIED,
       keywords: 'AI Engineering, Agent Architecture, Specification, Engineering Leadership',
@@ -100,7 +101,7 @@
   <meta name="description" content={description} />
 
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="{SITE_URL}/ai-manifesto" />
+  <meta property="og:url" content="{SITE_URL}{ROUTES.AI_THESIS}" />
   <meta property="og:title" content="The Factory Is Going Dark · AI Thesis · Zhao Yu" />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={SITE_CARD_IMAGE} />
@@ -108,11 +109,11 @@
     <meta property={tag.property} content={tag.content} />
   {/each}
   <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="{SITE_URL}/ai-manifesto" />
+  <meta property="twitter:url" content="{SITE_URL}{ROUTES.AI_THESIS}" />
   <meta property="twitter:title" content="The Factory Is Going Dark · AI Thesis · Zhao Yu" />
   <meta property="twitter:description" content={description} />
   <meta property="twitter:image" content={SITE_CARD_IMAGE} />
-  <link rel="canonical" href="{SITE_URL}/ai-manifesto" />
+  <link rel="canonical" href="{SITE_URL}{ROUTES.AI_THESIS}" />
 
   <!-- eslint-disable-next-line svelte/no-at-html-tags -- static, self-authored JSON-LD, not user input -->
   {@html articleScript}
@@ -139,9 +140,9 @@
       two endpoints.
       <br /><br />
       My job:
-      <strong
-        >write specifications an agent cannot misread, and demand receipts it cannot fake.</strong
-      >
+      <strong>
+        write specifications an agent cannot misread, and demand receipts it cannot fake.
+      </strong>
     </p>
 
     <!-- CORE PRINCIPLES -->
@@ -205,22 +206,26 @@
         <a
           href="https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/"
           target="_blank"
-          rel="noopener noreferrer">The Five Levels: from Spicy Autocomplete to the Dark Factory</a
-        >. The motorcycle in principle 05 comes from Naval Ravikant with Nivi,
-        <a href="https://nav.al/ai" target="_blank" rel="noopener noreferrer"
-          >A Motorcycle for the Mind</a
-        >: Jobs' bicycle with an engine, and still needing a rider.
+          rel="noopener noreferrer"
+        >
+          The Five Levels: from Spicy Autocomplete to the Dark Factory
+        </a>. The motorcycle in principle 05 comes from Naval Ravikant with Nivi,
+        <a href="https://nav.al/ai" target="_blank" rel="noopener noreferrer">
+          A Motorcycle for the Mind
+        </a>: Jobs' bicycle with an engine, and still needing a rider.
         <br />
         Also worth reading in full:
         <a
           href="https://shumer.dev/something-big-is-happening"
           target="_blank"
-          rel="noopener noreferrer">Matt Shumer's "Something Big Is Happening"</a
+          rel="noopener noreferrer"
         >
+          Matt Shumer's "Something Big Is Happening"
+        </a>
         on urgency, and Kleppmann's
-        <a href="https://dataintensive.net/" target="_blank" rel="noopener noreferrer"
-          ><em>Designing Data-Intensive Applications</em></a
-        > on why the loop patterns are older than the agents.
+        <a href="https://dataintensive.net/" target="_blank" rel="noopener noreferrer">
+          <em>Designing Data-Intensive Applications</em>
+        </a> on why the loop patterns are older than the agents.
       </p>
     </footer>
   </div>

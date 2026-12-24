@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ROUTES } from '$lib/constants/routes';
   import { onMount } from 'svelte';
   import NoteExcerptCard from './NoteExcerptCard.svelte';
   import { notesData } from '$lib/constants/content';
@@ -23,7 +24,7 @@
   <div class="section-description">
     Architectural decisions, performance constraints, and trade-offs from production. Every note
     carries a receipt. The AI thesis behind them:
-    <a class="thesis-link" href="/ai-manifesto">The Factory Is Going Dark &rarr;</a>
+    <a class="thesis-link" href={ROUTES.AI_THESIS}>The Factory Is Going Dark &rarr;</a>
   </div>
 
   <!-- Always rendered so the notes prerender; the reveal is animation-only.
