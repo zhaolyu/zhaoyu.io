@@ -54,4 +54,11 @@ describe('groupSelectedWork', () => {
     expect(titles(groups.after)).toEqual(['Infrastructure & Privacy Separation']);
     expect(titles(groups.independent)).toEqual(['OB1: Exocortex Retrieval Layer']);
   });
+
+  it('keeps the landing page to four or five flagship cards, led by the rebuild', () => {
+    const flagship = builderProjects.filter((p) => p.flagship);
+    expect(flagship.length).toBeGreaterThanOrEqual(4);
+    expect(flagship.length).toBeLessThanOrEqual(5);
+    expect(flagship[0].title).toBe('CNBC.com Next-Gen Rebuild');
+  });
 });

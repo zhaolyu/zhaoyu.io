@@ -1,170 +1,29 @@
-<script lang="ts">
-  import { footerManifesto, notesData } from '$lib/constants/content';
-
-  /** The footer points forward: the newest note, not a repeated résumé figure. */
-  const latest = notesData.notes[0];
-</script>
-
 <footer class="terminal-footer">
-  <div class="footer-container">
-    <div class="manifesto-grid">
-      {#each footerManifesto as item (item.title)}
-        <div class="manifesto-item">
-          <h3>{item.title}</h3>
-          <p>{item.body}</p>
-        </div>
-      {/each}
-    </div>
-
-    <div class="status-bar">
-      <div class="status-group">
-        <div class="status-item">
-          <span class="s-label">ENGINEERING</span>
-          <span class="s-value">Sr. Manager, Engineering @ Versant</span>
-        </div>
-        <div class="status-item">
-          <span class="s-label">LATEST_NOTE</span>
-          <span class="s-value">
-            <a class="s-link" href={`/blog/${latest.slug}`}>{latest.title}</a>
-          </span>
-        </div>
-      </div>
-      <div class="status-group">
-        <div class="status-item">
-          <span class="s-label">OFF_CLOCK</span>
-          <span class="s-value accent">Marathon and ultra</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="bottom-bar">
-      <div class="social-links">
-        <a href="https://linkedin.com/in/zhaolyu" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/zhaolyu" target="_blank" rel="noopener">GitHub</a>
-        <a href="/rss.xml">RSS</a>
-      </div>
-      <p class="copyright">
-        © {new Date().getFullYear()} Zhao Yu ·
-        <span
-          >Built with Svelte and Claude Code, reviewed by hand. Deployed to Cloudflare Edge.</span
-        >
-      </p>
-    </div>
-  </div>
+  <nav class="footer-links" aria-label="Footer">
+    <a href="/#connect">Contact</a>
+    <a href="https://linkedin.com/in/zhaolyu" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/zhaolyu" target="_blank" rel="noopener">GitHub</a>
+    <a href="/rss.xml">RSS</a>
+  </nav>
 </footer>
 
 <style>
   .terminal-footer {
-    width: 100%;
-    padding: 5rem 1.25rem 2.5rem;
+    padding: var(--space-2xl) var(--section-x);
     background: var(--bg-inverse);
     border-top: 1px solid var(--border-on-inverse);
     font-family: var(--font-mono);
-    color: var(--text-on-inverse-muted);
   }
 
-  .footer-container {
-    max-width: 72rem;
-    margin: 0 auto;
-  }
-
-  /* ── Manifesto grid ── */
-
-  .manifesto-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
-    gap: 2.5rem;
-    margin-bottom: 5rem;
-  }
-
-  .manifesto-item h3 {
-    font-size: var(--type-xs);
-    color: var(--accent-on-inverse);
-    letter-spacing: var(--tracking-widest);
-    margin-bottom: 0.75rem;
-    font-weight: var(--weight-bold);
-    text-transform: uppercase;
-  }
-
-  .manifesto-item p {
-    font-size: var(--type-sm);
-    line-height: var(--leading-relaxed);
-    color: var(--text-on-inverse-muted);
-  }
-
-  /* ── Status bar ── */
-
-  .status-bar {
+  .footer-links {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1.5rem;
-    padding: 1.5rem 1.875rem;
-    background: var(--surface-on-inverse);
-    border: 1px solid var(--border-on-inverse);
-    border-radius: var(--radius-sm);
-    margin-bottom: 3.75rem;
+    gap: var(--space-lg);
+    max-width: var(--content-max);
+    margin-inline: auto;
   }
 
-  .status-group {
-    display: flex;
-    gap: 2.5rem;
-    flex-wrap: wrap;
-  }
-
-  .status-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
-
-  .s-label {
-    font-size: var(--type-2xs);
-    color: var(--text-on-inverse-muted);
-    font-weight: var(--weight-bold);
-    letter-spacing: var(--tracking-wider);
-    text-transform: uppercase;
-  }
-
-  .s-value {
-    font-size: var(--type-xs);
-    color: var(--text-on-inverse);
-    font-weight: var(--weight-medium);
-  }
-
-  .s-value.accent,
-  .s-link {
-    color: var(--accent-on-inverse);
-  }
-
-  .s-link {
-    text-decoration: none;
-  }
-
-  .s-link:hover,
-  .s-link:focus-visible {
-    text-decoration: underline;
-  }
-
-  /* ── Bottom bar ── */
-
-  .bottom-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-    border-top: 1px solid var(--border-on-inverse);
-    padding-top: 2.5rem;
-  }
-
-  .social-links {
-    display: flex;
-    gap: 1.5rem;
-  }
-
-  .social-links a {
+  .footer-links a {
     font-size: var(--type-xs);
     color: var(--text-on-inverse-muted);
     text-decoration: none;
@@ -173,29 +32,9 @@
     transition: color var(--duration-base);
   }
 
-  .social-links a:hover,
-  .social-links a:focus-visible {
+  .footer-links a:hover,
+  .footer-links a:focus-visible {
     color: var(--accent-on-inverse);
   }
 
-  .copyright {
-    font-size: var(--type-xs);
-    color: var(--text-on-inverse-muted);
-  }
-
-  @media (max-width: 767px) {
-    .status-bar {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .status-group {
-      gap: 1.25rem;
-    }
-
-    .bottom-bar {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-  }
 </style>

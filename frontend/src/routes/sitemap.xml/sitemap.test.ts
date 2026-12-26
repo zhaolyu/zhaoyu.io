@@ -22,7 +22,8 @@ describe('sitemap.xml GET', () => {
     expect(body).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
     expect(body).toContain('<loc>https://zhaoyu.io/</loc>');
     expect(body).toContain('<loc>https://zhaoyu.io/blog</loc>');
-    expect(body).toContain('<loc>https://zhaoyu.io/ai-manifesto</loc>');
+    expect(body).toContain('<loc>https://zhaoyu.io/work</loc>');
+    expect(body).toContain('<loc>https://zhaoyu.io/ai-thesis</loc>');
   });
 
   it('includes every visible case study with its own lastmod', async () => {

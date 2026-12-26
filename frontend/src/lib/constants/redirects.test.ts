@@ -38,9 +38,12 @@ function parseRedirects(): RedirectRule[] {
 }
 
 describe('static/_redirects', () => {
-  const noteSlugs = new Set(notesData.notes.map((n) => n.slug));
+  const notePaths = new Set(notesData.notes.map((n) => `/blog/${n.slug}`));
+  const standaloneRoutes = resolve(staticDir, '../src/routes/(standalone)');
+  const hasPage = (path: string) =>
+    notePaths.has(path) || existsSync(resolve(standaloneRoutes, `.${path}`, '+page.svelte'));
 
-  it('exists, because two published URLs depend on it', () => {
+  it('exists, because published URLs depend on it', () => {
     expect(existsSync(redirectsPath), 'static/_redirects is missing').toBe(true);
   });
 
@@ -54,26 +57,22 @@ describe('static/_redirects', () => {
     }
   });
 
-  it('sends every retired slug to a note that still exists', () => {
-    // The failure this catches: the merged note is renamed or retired later,
-    // and the redirect silently starts pointing at a 404.
+  it('sends every retired URL to a page that still exists', () => {
     for (const rule of parseRedirects()) {
-      const target = rule.to.replace(/^\/blog\//, '');
-      expect(noteSlugs.has(target), `${rule.from} -> ${rule.to} (target note does not exist)`).toBe(
+      expect(hasPage(rule.to), `${rule.from} -> ${rule.to} (target page does not exist)`).toBe(
         true,
       );
     }
   });
 
-  it('never redirects a slug that is also a live note', () => {
-    // The failure this catches: a note is re-added under a redirected slug.
+  it('never redirects a URL that is also a live page', () => {
+    // The failure this catches: a page is re-added under a redirected URL.
     // Cloudflare evaluates _redirects before serving assets, so the redirect
     // wins and the new note becomes unreachable at its own canonical URL.
     for (const rule of parseRedirects()) {
-      const source = rule.from.replace(/^\/blog\//, '');
       expect(
-        noteSlugs.has(source),
-        `${rule.from} is both a redirect source and a live note slug; the redirect would shadow it`,
+        hasPage(rule.from),
+        `${rule.from} is both a redirect source and a live page; the redirect would shadow it`,
       ).toBe(false);
     }
   });

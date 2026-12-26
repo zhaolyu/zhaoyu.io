@@ -6,7 +6,7 @@ export const ROUTES = {
   HOME: '/',
   BLOG: '/blog',
   MODELS: '/models',
-  AI_MANIFESTO: '/ai-manifesto',
+  AI_THESIS: '/ai-thesis',
   FLEET: '/fleet',
   WORK: '/work',
 } as const;

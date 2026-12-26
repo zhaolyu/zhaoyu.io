@@ -1,6 +1,6 @@
 ---
 name: writer
-description: Write or edit any user-facing prose on zhaoyu.io — engineering notes and blog posts, hero/bio copy, project and persona blurbs, the AI manifesto, footer manifesto lines, meta and OG descriptions, llms.txt. Use for every word a reader or an agent will see, including small edits to existing copy in frontend/src/lib/constants/content.ts. Triggers: "write a note", "draft a post", "add a note about X", "rewrite the bio", "tighten this copy", "update the hero", "new blog post".
+description: Write or edit any user-facing prose on zhaoyu.io — engineering notes and blog posts, hero/bio copy, project and persona blurbs, the AI manifesto, meta and OG descriptions, llms.txt. Use for every word a reader or an agent will see, including small edits to existing copy in frontend/src/lib/constants/content.ts. Triggers: "write a note", "draft a post", "add a note about X", "rewrite the bio", "tighten this copy", "update the hero", "new blog post".
 ---
 
 # writer
@@ -207,8 +207,8 @@ machine-made even when every individual sentence is good.
 5. **Get judged.** Run the `writer-judge` skill in a context that did not author the
    draft (the authoring session spawns a fresh subagent per draft; see the judge's own
    SKILL.md for the independence rules, the draft-file contents, and the verdict
-   contract). Blocking findings get fixed and re-judged; the verdict goes in the PR
-   body. Self-review is self-attestation — the deterministic gates are the floor, the
+   contract). Blocking findings get fixed and re-judged, three passes at most, then the
+   open findings go to the owner; the verdict goes in the PR body. Self-review is self-attestation — the deterministic gates are the floor, the
    judge is the review.
 6. **Ship it** using [references/publish.md](references/publish.md) — content.ts, llms.txt,
    OG regeneration, tests. Skipping the OG step breaks `og.test.ts`.
@@ -227,7 +227,7 @@ subject.
 
 ## Everything that isn't a note
 
-Hero, bio, projects, persona, footer manifesto, meta/OG descriptions, llms.txt, case
+Hero, bio, projects, persona, meta/OG descriptions, llms.txt, case
 studies, the mental models and the AI manifesto each have their own constraints: length
 caps, the single `roleTitle` spelling of the role, the OG card that tracks the hero,
 agent-facing vs human-facing register. Read

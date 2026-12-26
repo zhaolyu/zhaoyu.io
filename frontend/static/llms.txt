@@ -27,7 +27,9 @@
    NBCUniversal (December 2021 to July 2025), where he rebuilt nbcnews.com's
    editorial curation package (NBCNews.com averaged 87M monthly unique
    visitors in 2024 year to date, Comscore); and Principal Software Engineer
-   (July 2025 to April 2026) at Versant (CNBC).
+   (July 2025 to April 2026) at Versant (CNBC). He chose to return to
+   multi-team engineering management after working hands-on through the Versant
+   spinoff and building the frontend of CNBC's first AI product.
 2. **The CNBC.com rebuild**: co-leads the rebuild and leads its video and AI
    product areas from product framing through delivery. Rebuilt the web
    roadmap around the decision each milestone requires, so teams advance on
@@ -88,8 +90,8 @@
 
 - [Home](https://zhaoyu.io/): the role and scope, the about section with the
   career timeline, then the five newest engineering notes, the mental models and
-  the code standards that work them out, selected work at CNBC and independent
-  work, the sourced numbers, and contact.
+  the code standards that work them out, five flagship projects, the sourced
+  numbers, and contact.
 - [Engineering Notes](https://zhaoyu.io/blog): the full note index;
   individual posts are canonically addressable at /blog/{slug}, and the
   five newest also appear on the home page at /#notes.
@@ -99,7 +101,9 @@
   relayed models say whose they are. Individually addressable at
   /models#{id}. This is the page to read for how he reasons, as opposed to
   what he has shipped.
-- [AI Thesis](https://zhaoyu.io/ai-manifesto): working thesis and
+- [Selected Work](https://zhaoyu.io/work): every project card, the CNBC work
+  and the independent work.
+- [The Factory Is Going Dark](https://zhaoyu.io/ai-thesis): working thesis and
   operating principles for AI-augmented engineering: spec quality as the
   bottleneck, agent loops and receipts, deterministic interfaces around
   non-deterministic systems.

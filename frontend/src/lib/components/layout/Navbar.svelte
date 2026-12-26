@@ -4,6 +4,7 @@
   import ThemeToggle from './ThemeToggle.svelte';
   import { handleAnchorNavigation, scrollToTop } from '$lib/utils/navigation';
   import { scroll, isScrolled } from '$lib/stores';
+  import { ROUTES } from '$lib/constants/routes';
 
   let isMenuOpen = $state(false);
   let lastScrollY = $state(0);
@@ -15,8 +16,8 @@
     { name: '/about', href: '/#about' },
     { name: '/writing', href: '/blog' },
     { name: '/models', href: '/models' },
-    { name: '/work', href: '/#work' },
-    { name: '/ai-thesis', href: '/ai-manifesto' },
+    { name: '/work', href: '/work' },
+    { name: ROUTES.AI_THESIS, href: ROUTES.AI_THESIS },
     { name: '/contact', href: '/#connect' },
   ];
 

@@ -6,11 +6,13 @@
     /** Plain text headline. For line breaks or styled spans, use the children snippet instead. */
     headline?: string;
     accentText?: string;
+    /** 'h1' when the section is the whole page (/work); 'h2' inside one. */
+    level?: 'h1' | 'h2';
     /** Snippet for custom headline markup — use instead of headline when you need <br> or inline styles. */
     children?: Snippet;
   }
 
-  let { badge, headline, accentText, children }: Props = $props();
+  let { badge, headline, accentText, level = 'h2', children }: Props = $props();
 </script>
 
 <div class="section-header">
@@ -18,7 +20,7 @@
     <div class="badge-line"></div>
     <p class="badge-text">{badge}</p>
   </div>
-  <h2 class="section-headline">
+  <svelte:element this={level} class="section-headline">
     {#if children}
       {@render children()}
     {:else}
@@ -27,7 +29,7 @@
         <span class="headline-accent">{accentText}</span>
       {/if}
     {/if}
-  </h2>
+  </svelte:element>
 </div>
 
 <style>

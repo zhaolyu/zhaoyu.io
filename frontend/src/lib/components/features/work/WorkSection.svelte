@@ -8,7 +8,13 @@
   import { visibleItems } from '$lib/utils/feature-flags';
   import { groupSelectedWork } from '$lib/utils/selected-work';
 
-  const { before, featured, after, independent } = groupSelectedWork(visibleItems(builderProjects));
+  /** The landing page shows the flagship cards; /work passes `all` for every card. */
+  let { all = false }: { all?: boolean } = $props();
+
+  const cards = visibleItems(builderProjects);
+  const { before, featured, after, independent } = $derived(
+    groupSelectedWork(all ? cards : cards.filter((card) => card.flagship)),
+  );
   let sectionVisible = $state(false);
   let workSection: HTMLElement;
 
@@ -23,9 +29,9 @@
 </script>
 
 <section id="work" class="work-section" bind:this={workSection}>
-  <SectionHeader badge="Selected Work & Systems">
+  <SectionHeader badge="Selected Work & Systems" level={all ? 'h1' : 'h2'}>
     Work at CNBC,<br />
-    <span class="headline-accent">and the sandboxes where I test ideas.</span>
+    <span class="headline-accent">and the sandbox where I test ideas.</span>
   </SectionHeader>
 
   <!-- Always rendered so the cards prerender; the reveal is animation-only.
@@ -69,6 +75,10 @@
       </div>
     </div>
   {/if}
+
+  {#if !all}
+    <a href="/work" class="all-work-link">All {cards.length} projects &rarr;</a>
+  {/if}
 </section>
 
 <style>
@@ -105,6 +115,21 @@
     font-weight: var(--weight-semibold);
     color: var(--text-primary);
     margin-bottom: var(--space-lg);
+  }
+
+  .all-work-link {
+    display: inline-block;
+    margin-top: var(--space-xl);
+    font-family: var(--font-mono);
+    font-size: var(--type-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--accent-primary-text);
+    text-decoration: none;
+  }
+
+  .all-work-link:hover {
+    text-decoration: underline;
   }
 
   .systems-grid {
