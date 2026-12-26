@@ -25,3 +25,10 @@ Forge `AGENTS.md` was loaded.
   cross-repo change.
 - Report the commands run, their outcomes, and anything skipped.
 <!-- forge-agent-baseline:v1 end -->
+
+## Editorial work
+
+For site copy, follow [the writer guide](.claude/skills/writer/SKILL.md) and
+[the publishing checklist](PUBLISHING.md). For review, use
+[writer-judge](.claude/skills/writer-judge/SKILL.md), including its pass ceiling.
+For repurposing published notes, use [distribute](.claude/skills/distribute/SKILL.md).
