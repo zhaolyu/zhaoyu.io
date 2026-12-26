@@ -11,6 +11,18 @@
       "Team practices"
     ]
   },
+  "alert-on-the-exit-path-not-the-missing-file": {
+    "slug": "alert-on-the-exit-path-not-the-missing-file",
+    "kind": "note",
+    "eyebrow": "ENGINEERING NOTE · DEC 2026",
+    "title": "Alert on the Exit Path, Not Only on the Missing Output File",
+    "subtitle": "",
+    "footnote": [
+      "Reliability",
+      "AI Engineering",
+      "Agent Architecture"
+    ]
+  },
   "the-worst-number-was-a-harness-gap": {
     "slug": "the-worst-number-was-a-harness-gap",
     "kind": "note",
