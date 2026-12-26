@@ -116,6 +116,7 @@
 
 The full, always-current index lives at https://zhaoyu.io/blog. Highlights:
 
+- [Alert on the Exit Path, Not Only on the Missing Output File](https://zhaoyu.io/blog/alert-on-the-exit-path-not-the-missing-file)
 - [My Fleet's Worst Number Was a Harness Gap, Not an Agent Failure](https://zhaoyu.io/blog/the-worst-number-was-a-harness-gap)
 - [A Judge Pays for Itself on One Kind of Sentence](https://zhaoyu.io/blog/seventeen-judge-passes-for-four-drafts)
 - [Merged Is Not Running: Three Ways a Landed Fix Stays Out of Force](https://zhaoyu.io/blog/merged-is-not-running)
