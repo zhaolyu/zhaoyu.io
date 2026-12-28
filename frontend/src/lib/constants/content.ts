@@ -249,6 +249,44 @@ export interface NotesData {
 export const notesData: NotesData = {
   notes: [
     {
+      slug: 'alert-on-the-exit-path-not-the-missing-file',
+      title: 'Alert on the Exit Path, Not Only on the Missing Output File',
+      date: 'Dec 2026',
+      dateISO: '2026-12-26',
+      tags: ['Reliability', 'AI Engineering', 'Agent Architecture'],
+      sources: [
+        {
+          label:
+            "First-hand: the runner's own log, notices and raw results for October 11, when two routines failed on an expired login and both notices said only that no output was written",
+          ref: 'forge .forge-state/routines/runs.log and notify.log (lines stamped 20261011T081002Z and 20261011T110002Z) and the raw result file of each run; baseline section of forge 153c0e6:docs/specs/2026-10-12-routine-run-cause.md',
+          host: 'windows, DESKTOP-CKML7OI (the fleet host, Git Bash)',
+          verified_on: '2026-12-26',
+        },
+        {
+          label:
+            "First-hand: the runner change that adds the failed process's own reason to the notice, drafted by the nightly operator routine on October 12 and merged on October 24, with its test file replayed against the runner before and after the merge",
+          ref: 'forge 42ffc46 and e06b8cb, merged as 153c0e6; bin/routine-run and tests/test-routine-run.sh at 153c0e6 (70 of 70 pass) and the same test file against bin/routine-run at 153c0e6^1 (15 of 70 fail)',
+          host: 'windows, DESKTOP-CKML7OI (the fleet host, Git Bash)',
+          verified_on: '2026-12-26',
+        },
+        {
+          label:
+            "First-hand: the same logs for December 9 and 10, when the login expired again, with the eight failed runs, their notices, and the nightly sign-in check's warnings on the six nights before",
+          ref: 'forge .forge-state/routines/runs.log, notify.log and auth-check.log (20261204T020001Z to 20261211T020001Z)',
+          host: 'windows, DESKTOP-CKML7OI (the fleet host, Git Bash)',
+          verified_on: '2026-12-26',
+        },
+        {
+          label: 'This site: the essay that names the fail-open check',
+          href: 'https://zhaoyu.io/blog/your-checks-are-lying-to-you',
+        },
+      ],
+      content: [
+        "<p>An alert built on a missing output file could tell me that a job had failed, but never why. Several scheduled routines in <a href='/fleet'>the agent fleet I run</a> start through one runner script. It logged each exit code, but the alert I had approved for it looked only at what a run left behind, the declared file with its status line. On October 11 the stored login of the command-line agent behind those routines had expired. Two routines died in under a tenth of a second each, and both alerts said the run wrote no output. The cause, an expired session that could not be refreshed, sat in the raw result the runner had just saved, and neither alert quoted it. The check was also opt-in, which made it <a href='/blog/your-checks-are-lying-to-you'>fail open</a>. My morning brief had declared no status line, so on a weekday its own failure would have raised nothing at all.</p>",
+        "<p>The nightly operator, a routine that proposes fixes to the fleet, drafted a change the next day, and it merged on October 24. The runner still checks the file. When a run fails, the exit path now adds the first line of the process's own reason, whether or not the routine declared a status line. If that reason is a lost login, the command that restores it comes first. The login expired again on December 9. Eight runs failed over the next day, and all eight notices named the lost login and the command to fix it. A day of runs was lost anyway, although a separate nightly check had warned for six nights that the sign-in was about to end. The alert now says what broke and what to run. Getting the command run is still on me, and I have not solved that part. <strong>Quote the failed process in the alert, then check that somebody acted on it.</strong></p>",
+      ],
+    },
+    {
       slug: 'the-worst-number-was-a-harness-gap',
       title: "My Fleet's Worst Number Was a Harness Gap, Not an Agent Failure",
       date: 'Dec 2026',
